@@ -1,0 +1,4047 @@
+{
+  "source": "input/GNU_Coding_Standards.pdf",
+  "sha256": "2902589c2a9054d43f22a479319f9b9ac7ddcae927b9c1ae8ffedcac0a360013",
+  "edition": "last updated April 27, 2026",
+  "numbering": "Physical PDF pages from 1 including cover. Lines from 1 per page, as in source.txt (PDFKit, nonblank lines including headers). Both endpoints inclusive.",
+  "scope": "Selected checks from chapters 2–8. Apply only in the stated context. Recommendations retain their original force. See source_lines.",
+  "result_options": {
+    "Yes": "適合",
+    "No": "不適合",
+    "N/A": "対象外",
+    "": "判断保留"
+  },
+  "count": 138,
+  "target": "hello",
+  "commit": "d598de6f9a89f78eafac959adc0376e20c87d6a7",
+  "evaluation_counts": {
+    "判断保留": 60,
+    "適合": 44,
+    "対象外": 27,
+    "不適合": 7
+  },
+  "items": [
+    {
+      "id": "GNU-001",
+      "check_en": "Does GNU development avoid consulting proprietary source code, including Unix sources?",
+      "check_ja": "GNUの開発でUnixを含むプロプライエタリなソースコードの参照を避けているか。",
+      "chapter": 2,
+      "section": "2.1",
+      "pdf_page": 6,
+      "line_start": 3,
+      "line_end": 4,
+      "result": "",
+      "evidence": [
+        "hello/README:69-72"
+      ],
+      "source_lines": [
+        "Don’t in any circumstances refer to Unix source code for or during your work on GNU! (Or",
+        "to any other proprietary programs.)"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "READMEに実装の由来は記載されるが、開発者が参照したソースの記録は得られなかった。",
+      "follow_up_ja": "保守者に、外部ソースの利用・参照記録または確認結果を求める。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-002",
+      "check_en": "For FSF-copyrighted programs, are all substantial contributors reported to the FSF and their signed papers obtained before inclusion?",
+      "check_ja": "FSFが著作権を持つプログラムでは、実質的な貢献をした全員について、取り込み前にFSFへの連絡と署名書類の取得を済ませているか。",
+      "chapter": 2,
+      "section": "2.2",
+      "pdf_page": 6,
+      "line_start": 24,
+      "line_end": 31,
+      "result": "",
+      "evidence": [
+        "hello/README:19-24,43-53",
+        "hello/AUTHORS:9-20"
+      ],
+      "source_lines": [
+        "If the program you are working on is copyrighted by the Free Software Foundation, then",
+        "when someone else sends you a piece of code to add to the program, we need legal papers",
+        "to use it—just as we asked you to sign papers initially. Each person who makes a nontrivial",
+        "contribution to a program must sign some sort of legal papers in order for us to have clear",
+        "title to the program; the main author alone is not enough.",
+        "So, before adding in any contributions from other people, please tell us, so we can arrange",
+        "to get the papers. Then wait until we tell you that we have received the signed papers,",
+        "before you actually use the contribution."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "著作権譲渡の方針と法的書類の対象者例はある。全員の署名と取り込み前の完了日は確認できない。",
+      "follow_up_ja": "対象貢献者、FSFへの連絡日、書類受領日、取り込み日を突き合わせる。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-003",
+      "check_en": "For FSF-copyrighted programs, are signed papers checked for nontrivial contributions to comments and documentation before and after release?",
+      "check_ja": "FSFが著作権を持つプログラムでは、公開前後を問わずコメントや文書への実質的な貢献にも署名書類を確認しているか。",
+      "chapter": 2,
+      "section": "2.2",
+      "pdf_page": 6,
+      "line_start": 24,
+      "line_end": 36,
+      "result": "",
+      "evidence": [
+        "hello/README:43-53,62-67",
+        "hello/doc/hello.texi:299-303"
+      ],
+      "source_lines": [
+        "If the program you are working on is copyrighted by the Free Software Foundation, then",
+        "when someone else sends you a piece of code to add to the program, we need legal papers",
+        "to use it—just as we asked you to sign papers initially. Each person who makes a nontrivial",
+        "contribution to a program must sign some sort of legal papers in order for us to have clear",
+        "title to the program; the main author alone is not enough.",
+        "So, before adding in any contributions from other people, please tell us, so we can arrange",
+        "to get the papers. Then wait until we tell you that we have received the signed papers,",
+        "before you actually use the contribution.",
+        "This applies both before you release the program and afterward. If you receive diffs to",
+        "fix a bug, and they make significant changes, we need legal papers for that change.",
+        "This also applies to comments and documentation files. For copyright law, comments",
+        "and code are just text. Copyright applies to all kinds of text, so we need legal papers for",
+        "all kinds."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "文書・コメントの実質的な変更に対する署名確認の実績は、一般方針と文書の履歴から確定できない。",
+      "follow_up_ja": "文書・コメントの対象変更と承認記録を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-004",
+      "check_en": "Do GNU packages and documentation omit trademark acknowledgments?",
+      "check_ja": "GNUパッケージと文書で商標の帰属表示を省いているか。",
+      "chapter": 2,
+      "section": "2.3",
+      "pdf_page": 7,
+      "line_start": 8,
+      "line_end": 13,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c",
+        "hello/README",
+        "hello/doc/hello.texi",
+        "hello/man/hello.x"
+      ],
+      "source_lines": [
+        "Please do not include any trademark acknowledgments in GNU software packages or docu-",
+        "mentation.",
+        "Trademark acknowledgments are the statements that such-and-such is a trademark of",
+        "so-and-so. The GNU Project has no objection to the basic idea of trademarks, but these",
+        "acknowledgments feel like kowtowing, and there is no legal requirement for them, so we",
+        "don’t use them."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のプログラム、README、Texinfo、manページ用追加文の確認範囲に、商標の権利者への帰属表示を認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-005",
+      "check_en": "Does GNU software avoid shortening Microsoft Windows to “win”?",
+      "check_ja": "GNUソフトウェアでMicrosoft Windowsを「win」と略していないか。",
+      "chapter": 2,
+      "section": "2.3",
+      "pdf_page": 7,
+      "line_start": 21,
+      "line_end": 25,
+      "result": "Yes",
+      "evidence": [
+        "hello/src",
+        "hello/README",
+        "hello/doc/hello.texi"
+      ],
+      "source_lines": [
+        "Please don’t use “win” as an abbreviation for Microsoft Windows in GNU software or",
+        "documentation. In hacker terminology, calling something a “win” is a form of praise. You’re",
+        "free to praise Microsoft Windows on your own if you want, but please don’t do so in GNU",
+        "packages. Please write “Windows” in full, or abbreviate it to “w.” See Section 5.5 [System",
+        "Portability], page 38."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のソース・利用者文書の検索範囲に、Windowsを win と呼ぶ記述を認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-006",
+      "check_en": "Is “steward” avoided as a title for people involved in free software development?",
+      "check_ja": "自由ソフトウェアの開発関係者を「steward」と呼ぶことを避けているか。",
+      "chapter": 2,
+      "section": "2.4",
+      "pdf_page": 7,
+      "line_start": 27,
+      "line_end": 29,
+      "result": "Yes",
+      "evidence": [
+        "hello/README:19-24,43-57",
+        "hello/doc/hello.texi:41"
+      ],
+      "source_lines": [
+        "Be careful—never use the word “steward” to refer to any person involved with developing",
+        "any free software! An EU directive, the CRA, gives that word a specific legal meaning",
+        "which imposes requirements that are painful or even impossible."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前の開発・利用者文書では開発関係者を maintainer や developer と呼び、steward の使用を認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-007",
+      "check_en": "When using C++ for high speed, is heavy use of templates avoided?",
+      "check_ja": "高速動作を目的にC++を使う場合、テンプレートの多用を避けているか。",
+      "chapter": 3,
+      "section": "3.1",
+      "pdf_page": 7,
+      "line_start": 34,
+      "line_end": 36,
+      "result": "N/A",
+      "evidence": [
+        "hello/Makefile.am:39-40",
+        "hello/configure.ac:29-31"
+      ],
+      "source_lines": [
+        "When you want to use a language that gets compiled and runs at high speed, the best",
+        "language to use is C. C++ is ok too, but please don’t make heavy use of templates. So is",
+        "Java, if you compile it."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "ビルド対象はCの挨拶プログラムで、C++テンプレートの適用場面がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-008",
+      "check_en": "Do GNU utilities and libraries generally retain upward compatibility with their Berkeley Unix counterparts?",
+      "check_ja": "GNUのユーティリティとライブラリは原則としてBerkeley Unixの対応機能と上位互換性を保っているか。",
+      "chapter": 3,
+      "section": "3.2",
+      "pdf_page": 8,
+      "line_start": 16,
+      "line_end": 20,
+      "result": "N/A",
+      "evidence": [
+        "hello/README:1-3",
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "With occasional exceptions, utility programs and libraries for GNU should be upward com-",
+        "patible with those in Berkeley Unix, and upward compatible with Standard C if Standard",
+        "C specifies their behavior, and upward compatible with POSIX if POSIX specifies their",
+        "behavior.",
+        "When these standards conflict, it is useful to offer compatibility modes for each of them."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "独立の挨拶サンプルで、互換対象となるBerkeley Unixの対応機能を提供していない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-009",
+      "check_en": "Where specified, do GNU utilities and libraries generally preserve upward compatibility with Standard C and POSIX?",
+      "check_ja": "Standard CやPOSIXが動作を規定する場合、GNUのユーティリティとライブラリは原則として上位互換性を保っているか。",
+      "chapter": 3,
+      "section": "3.2",
+      "pdf_page": 8,
+      "line_start": 16,
+      "line_end": 20,
+      "result": "N/A",
+      "evidence": [
+        "hello/README:1-3",
+        "hello/doc/hello.texi:210-266"
+      ],
+      "source_lines": [
+        "With occasional exceptions, utility programs and libraries for GNU should be upward com-",
+        "patible with those in Berkeley Unix, and upward compatible with Standard C if Standard",
+        "C specifies their behavior, and upward compatible with POSIX if POSIX specifies their",
+        "behavior.",
+        "When these standards conflict, it is useful to offer compatibility modes for each of them."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "監査対象は独自の挨拶コマンドで、そのCLIはStandard CやPOSIXが定めるユーティリティの実装に当たらない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-010",
+      "check_en": "Are extensions designed to avoid breaking existing scripts?",
+      "check_ja": "拡張機能が既存のスクリプトを壊さないよう設計しているか。",
+      "chapter": 3,
+      "section": "3.2",
+      "pdf_page": 8,
+      "line_start": 21,
+      "line_end": 25,
+      "result": "",
+      "evidence": [
+        "hello/doc/hello.texi:227-266",
+        "hello/tests/last-1",
+        "hello/NEWS:44-51"
+      ],
+      "source_lines": [
+        "Standard C and POSIX prohibit many kinds of extensions. Feel free to make the exten-",
+        "sions anyway, and include a ‘--ansi’, ‘--posix’, or ‘--compatible’ option to turn them",
+        "off. However, if the extension has a significant chance of breaking any real programs or",
+        "scripts, then it is not really upward compatible. So you should try to redesign its interface",
+        "to make it upward compatible."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "現在の主要オプションと優先順位は文書・テストにある。拡張が既存スクリプトへ与えた影響は確認できない。",
+      "follow_up_ja": "CLIの互換性方針、対象リリースの差分、既存利用例を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-011",
+      "check_en": "Can components needed to bootstrap the GNU compilation system be built without GCC?",
+      "check_ja": "GNUコンパイル環境の初期構築に必要な構成要素をGCCなしでビルドできるか。",
+      "chapter": 3,
+      "section": "3.3",
+      "pdf_page": 9,
+      "line_start": 10,
+      "line_end": 13,
+      "result": "N/A",
+      "evidence": [
+        "hello/README:1-3",
+        "hello/configure.ac:29-31"
+      ],
+      "source_lines": [
+        "Another exception is for programs that are used as part of compilation: anything that",
+        "must be compiled with other compilers in order to bootstrap the GNU compilation facilities.",
+        "If these require the GNU compiler, then no one can compile them without having them",
+        "installed already. That would be extremely troublesome in certain cases."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "GNUコンパイル環境を初期構築するための構成要素に当たらない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-012",
+      "check_en": "When supporting other compilers, are newer C features and GNU extensions avoided or conditional on compiler support?",
+      "check_ja": "GCC以外にも対応する場合、新しいC機能やGNU拡張を避けるか、対応するコンパイラでのみ使っているか。",
+      "chapter": 3,
+      "section": "3.4",
+      "pdf_page": 9,
+      "line_start": 18,
+      "line_end": 23,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:48,83",
+        "hello/configure.ac:29-37",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Not all features of recent Standard C are fully supported on all platforms. If you aim",
+        "to support compilation by compilers other than GCC, you should generally not require",
+        "newer Standard C features in your programs, or else use them conditionally on whether",
+        "the compiler supports them. The same goes for GNU C extensions such as variable length",
+        "arrays.",
+        "If your program is only meant to compile with GCC, then you can use these features if"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "新しいC機能の使用が見える。対応コンパイラにおけるAutoconf・Gnulibの互換設定と実際のビルドは確認できなかった。",
+      "follow_up_ja": "対応コンパイラの一覧と、実際のビルド結果を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-013",
+      "check_en": "For build-time options, is an ordinary if preferred where feasible so the compiler can check both paths?",
+      "check_ja": "ビルド時に決まる設定では、両分岐をコンパイラが検査できるよう、可能なら通常のifを優先しているか。",
+      "chapter": 3,
+      "section": "3.5",
+      "pdf_page": 10,
+      "line_start": 3,
+      "line_end": 5,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/system.h:37-48",
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "When supporting configuration options already known when building your program we",
+        "prefer using if (... ) over conditional compilation, as in the former case the compiler is",
+        "able to perform more extensive checking of all possible code paths."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のCコードにあるNLS分岐は宣言・マクロの置換であり、通常のifに置換できる文の分岐を認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-014",
+      "check_en": "Are features retained or considered even when an external standard alone would rule them out?",
+      "check_ja": "外部規格との不一致だけを理由に機能を削除したり提案を退けたりしていないか。",
+      "chapter": 4,
+      "section": "4.1",
+      "pdf_page": 11,
+      "line_start": 17,
+      "line_end": 18,
+      "result": "",
+      "evidence": [
+        "hello/NEWS:44-51,108-116"
+      ],
+      "source_lines": [
+        "In particular, don’t reject a new feature, or remove an old one, merely because a standard",
+        "says it is “forbidden” or “deprecated”."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "過去の機能削除はNEWSにあるが、提案却下を含め規格との不一致だけが理由だったかは判定できない。",
+      "follow_up_ja": "該当する変更の議論と却下理由を保守者に確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-015",
+      "check_en": "Are arbitrary limits on data lengths and counts avoided?",
+      "check_ja": "データの長さや個数に恣意的な上限を設けていないか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 20,
+      "line_end": 22,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:91-93,135-144",
+        "hello/tests/greeting-2"
+      ],
+      "source_lines": [
+        "Avoid arbitrary limits on the length or number of any data structure, including file names,",
+        "lines, files, and symbols, by allocating all data structures dynamically. In most Unix utilities,",
+        "“long lines are silently truncated”. This is not acceptable in a GNU utility."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "挨拶文字列はoptargを参照し、固定長バッファにコピーせず、変換検査に文字列長を使用する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-016",
+      "check_en": "Do file readers preserve NUL and other nonprinting characters?",
+      "check_ja": "ファイル読み込み時にNULなどの非表示文字を保持しているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 23,
+      "line_end": 24,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:70-112,114-147"
+      ],
+      "source_lines": [
+        "Utilities reading files should not drop NUL characters, or any other nonprinting charac-",
+        "ters. Programs should work properly with multibyte character encodings, such as UTF-8."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "入力はコマンドライン引数で、対象プログラムに入力ファイルの読取機能がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-017",
+      "check_en": "Does the program handle multibyte encodings correctly?",
+      "check_ja": "マルチバイト文字エンコーディングを正しく扱えるか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 24,
+      "line_end": 25,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:119-144",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "ters. Programs should work properly with multibyte character encodings, such as UTF-8.",
+        "You can use libiconv to deal with a range of encodings."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "ロケールを設定しマルチバイト文字列を検証する実装はある。複数ロケールでの変換・出力は実行確認できなかった。",
+      "follow_up_ja": "UTF-8ロケールでの非ASCII入力と、不正なシーケンスの終了・診断を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-018",
+      "check_en": "Are system call errors checked unless deliberately ignored?",
+      "check_ja": "意図的に無視する場合を除き、システムコールのエラーを確認しているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 26,
+      "line_end": 26,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:119-144",
+        "hello/tests/atexit-1",
+        "audit-evidence/environment.txt"
+      ],
+      "source_lines": [
+        "Check every system call for an error return, unless you know you wish to ignore errors."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "変換失敗は明示的に検査し、標準出力はclose_stdoutで処理する意図がある。固定Gnulib版の実装とsetlocale失敗を許容する根拠は未確認。",
+      "follow_up_ja": "固定Gnulibのエラー経路とロケール初期化失敗時の方針を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-019",
+      "check_en": "Do system call failure messages include the system error text?",
+      "check_ja": "システムコールの失敗時にシステムのエラー文を併記しているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 27,
+      "line_end": 29,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:129-141",
+        "hello/tests/atexit-1"
+      ],
+      "source_lines": [
+        "Include the system error text (from strerror, or equivalent) in every error message resulting",
+        "from a failing system call, as well as the name of the file if any and the name of the utility.",
+        "Just “cannot open foo.c” or “stat failed” is not sufficient."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "変換エラーはerrnoを診断関数に渡す。標準出力失敗の最終メッセージは固定Gnulibに依存する。",
+      "follow_up_ja": "Gnulibの診断を確認し、書き込み失敗時の出力を採取する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-020",
+      "check_en": "Do system call failure messages identify the utility and any relevant file?",
+      "check_ja": "システムコールの失敗時にユーティリティ名と該当するファイル名を表示するか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 27,
+      "line_end": 29,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:107-109,117,129-144"
+      ],
+      "source_lines": [
+        "Include the system error text (from strerror, or equivalent) in every error message resulting",
+        "from a failing system call, as well as the name of the file if any and the name of the utility.",
+        "Just “cannot open foo.c” or “stat failed” is not sufficient."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "変換診断はプログラム名を初期化したうえで共通関数に委ねる。ファイル名が判明している失敗を含む実際の出力は未確認。",
+      "follow_up_ja": "標準出力失敗時に得られる識別情報と診断を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-021",
+      "check_en": "Are malloc and realloc results checked for NULL even when shrinking a block?",
+      "check_ja": "領域を縮小する場合も含め、mallocとreallocの戻り値がNULLか確認しているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 30,
+      "line_end": 32,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c",
+        "hello/src/system.h"
+      ],
+      "source_lines": [
+        "Check every call to malloc or realloc to see if it returned NULL. Check realloc even",
+        "if you are making the block smaller; in a system that rounds block sizes to a power of 2,",
+        "realloc may get a different block if you ask for less space."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "自前の実行プログラムにmalloc・reallocの直接呼び出しがない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-022",
+      "check_en": "Are all needed values retrieved before free is called?",
+      "check_ja": "必要な値をすべてfreeの呼び出し前に取得しているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 33,
+      "line_end": 34,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c",
+        "hello/src/system.h"
+      ],
+      "source_lines": [
+        "You must expect free to alter the contents of the block that was freed. Anything you",
+        "want to fetch from the block, you must fetch before calling free."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "自前の実行プログラムにfreeの直接呼び出しがない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-023",
+      "check_en": "Is malloc failure fatal in noninteractive programs?",
+      "check_ja": "非対話型プログラムではmallocの失敗を致命的エラーとしているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 35,
+      "line_end": 38,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c",
+        "hello/src/system.h"
+      ],
+      "source_lines": [
+        "If malloc fails in a noninteractive program, make that a fatal error. In an interactive",
+        "program (one that reads commands from the user), it is better to abort the command and",
+        "return to the command reader loop. This allows the user to kill other processes to free up",
+        "virtual memory, and then try the command again."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "自前の非対話型プログラムにmallocの直接呼び出しがない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-024",
+      "check_en": "On malloc failure in interactive use, does the program abort the current command and return to the command loop?",
+      "check_ja": "対話時にmallocが失敗したら現在のコマンドを中止し、コマンド入力ループに戻るか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 35,
+      "line_end": 38,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "If malloc fails in a noninteractive program, make that a fatal error. In an interactive",
+        "program (one that reads commands from the user), it is better to abort the command and",
+        "return to the command reader loop. This allows the user to kill other processes to free up",
+        "virtual memory, and then try the command again."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "対話コマンドを読み取るループがなく、挨拶を一度出力して終了する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-025",
+      "check_en": "Is getopt_long used unless the argument syntax makes it impractical?",
+      "check_ja": "引数の構文上困難な場合を除きgetopt_longを使っているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 11,
+      "line_start": 39,
+      "line_end": 40,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:74-84"
+      ],
+      "source_lines": [
+        "Use getopt_long to decode arguments, unless the argument syntax makes this unrea-",
+        "sonable."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "短いオプションと長いオプションをgetopt_longで解析している。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-026",
+      "check_en": "Does the program avoid using the error count as its exit status?",
+      "check_ja": "エラー件数をそのまま終了ステータスにしていないか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 12,
+      "line_start": 18,
+      "line_end": 21,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:67,87-110,140-146"
+      ],
+      "source_lines": [
+        "Do not use a count of errors as the exit status for a program. That does not work, because",
+        "exit status values are limited to 8 bits (0 through 255). A single run of the program might",
+        "have 256 errors; if you try to return 256 as the exit status, the parent process will see 0 as",
+        "the status, and it will appear that the program succeeded."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "引数エラーと正常時にEXIT_FAILURE・EXIT_SUCCESSを使い、エラー件数を返さない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-027",
+      "check_en": "When TMPDIR is defined, are temporary files created there instead of in /tmp?",
+      "check_ja": "TMPDIRが設定されている場合、/tmpに代えて指定の場所に一時ファイルを作成するか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 12,
+      "line_start": 22,
+      "line_end": 23,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:45-147"
+      ],
+      "source_lines": [
+        "If you make temporary files, check the TMPDIR environment variable; if that variable is",
+        "defined, use the specified directory instead of /tmp."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "実行プログラムに一時ファイルの作成処理がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-028",
+      "check_en": "In world-writable directories, does C code guard temporary file creation using a method such as exclusive creation with mode 0600 or Gnulib mkstemps?",
+      "check_ja": "誰でも書き込めるディレクトリでは、Cコードでモード0600での排他的作成やGnulibのmkstempsなどを使って一時ファイルの作成を保護しているか。",
+      "chapter": 4,
+      "section": "4.2",
+      "pdf_page": 12,
+      "line_start": 24,
+      "line_end": 28,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:45-147"
+      ],
+      "source_lines": [
+        "In addition, be aware that there is a possible security problem when creating temporary",
+        "files in world-writable directories. In C, you can avoid this problem by creating temporary",
+        "files in this manner:",
+        "fd = open (filename, O_WRONLY | O_CREAT | O_EXCL, 0600);",
+        "or by using the mkstemps function from Gnulib (see Section “mkstemps” in Gnulib)."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "実行プログラムに共有ディレクトリでの一時ファイル作成処理がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-029",
+      "check_en": "Are library functions designed for reentrancy apart from any limitation of malloc itself?",
+      "check_ja": "malloc自体の制約を除き、ライブラリ関数を再入可能に設計しているか。",
+      "chapter": 4,
+      "section": "4.3",
+      "pdf_page": 12,
+      "line_start": 33,
+      "line_end": 34,
+      "result": "N/A",
+      "evidence": [
+        "hello/Makefile.am:39-49,81"
+      ],
+      "source_lines": [
+        "Try to make library functions reentrant. If they need to do dynamic storage allocation, at",
+        "least try to avoid any nonreentrancy aside from that of malloc itself."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "公開ライブラリを提供していない。リンクするライブラリはパッケージ内部用。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-030",
+      "check_en": "Do external library names use a library prefix longer than two characters?",
+      "check_ja": "ライブラリの外部名に3文字以上のライブラリ固有の接頭辞を使っているか。",
+      "chapter": 4,
+      "section": "4.3",
+      "pdf_page": 12,
+      "line_start": 35,
+      "line_end": 38,
+      "result": "N/A",
+      "evidence": [
+        "hello/Makefile.am:39-49,81"
+      ],
+      "source_lines": [
+        "Here are certain name conventions for libraries, to avoid name conflicts.",
+        "Choose a name prefix for the library, more than two characters long. All external function",
+        "and variable names should start with this prefix. In addition, there should only be one of",
+        "these in any given library member. This usually means putting each one in a separate"
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "配布APIを持つインストール対象のライブラリがない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-031",
+      "check_en": "Do compiler diagnostics identify the source file and line in the specified format, counting lines from 1?",
+      "check_ja": "コンパイラの診断でソースファイルと1始まりの行番号を所定の形式で示しているか。",
+      "chapter": 4,
+      "section": "4.4",
+      "pdf_page": 13,
+      "line_start": 7,
+      "line_end": 12,
+      "result": "N/A",
+      "evidence": [
+        "hello/README:1-3",
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "Error messages from compilers should look like this:",
+        "sourcefile:lineno: message",
+        "If you want to mention the column number, use one of these formats:",
+        "sourcefile:lineno:column: message",
+        "sourcefile:lineno.column: message",
+        "Line numbers should start from 1 at the beginning of the file, and column numbers should"
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "Helloはコンパイラではなく、ソース行を診断する機能がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-032",
+      "check_en": "Do other noninteractive diagnostics use the specified program-name format with location details when available?",
+      "check_ja": "その他の非対話型プログラムの診断ではプログラム名を所定の形式で示し、判明している位置情報を添えているか。",
+      "chapter": 4,
+      "section": "4.4",
+      "pdf_page": 13,
+      "line_start": 26,
+      "line_end": 32,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:104-117,140-141",
+        "hello/tests/operand-1"
+      ],
+      "source_lines": [
+        "Error messages from other noninteractive programs should look like this:",
+        "program:sourcefile:lineno: message",
+        "when there is an appropriate source file, or like this:",
+        "program: message",
+        "when there is no relevant source file.",
+        "If you want to mention the column number, use this format:",
+        "program:sourcefile:lineno:column: message"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "引数エラーでは名称を初期化したうえで共通のerror診断を使用し、余剰オペランドを引用して識別する。試験仕様にも名称と位置情報のない診断例がある。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-033",
+      "check_en": "Do interactive errors and usage messages start with a capital and omit the final period?",
+      "check_ja": "英語の対話型エラーや使用法の表示は大文字で始め、末尾のピリオドを省いているか。",
+      "chapter": 4,
+      "section": "4.4",
+      "pdf_page": 13,
+      "line_start": 41,
+      "line_end": 42,
+      "result": "No",
+      "evidence": [
+        "hello/src/system.h:60-65",
+        "hello/tests/operand-1"
+      ],
+      "source_lines": [
+        "Error messages from interactive programs, and other messages such as usage messages,",
+        "should start with a capital letter. But they should not end with a period."
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "英語の使用法に付随する案内の先頭は大文字だが、末尾にピリオドが付く。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-034",
+      "check_en": "Does a utility normally behave the same when invoked via a differently named link?",
+      "check_ja": "通常、別名のリンクから起動してもユーティリティの動作は同じか。",
+      "chapter": 4,
+      "section": "4.5",
+      "pdf_page": 14,
+      "line_start": 3,
+      "line_end": 9,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:83-110,114-146"
+      ],
+      "source_lines": [
+        "Please don’t make the behavior of a utility depend on the name used to invoke it. It is",
+        "useful sometimes to make a link to a utility with a different name, and that should not",
+        "change what it does. Thus, if you make foo a link to ls, the program should behave the",
+        "same regardless of which of those names is used to invoke it.",
+        "Instead, use a run time option or a compilation switch or both to select among the",
+        "alternate behaviors. You can also build two versions of the program, with different default",
+        "behaviors, and install them under two different names."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "起動名を表示に使用するが、挨拶の選択は引数で行い、名前による機能分岐がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-035",
+      "check_en": "Where binary output to a terminal is guarded against, does -f allow explicit override?",
+      "check_ja": "端末へのバイナリ出力を防止する場合、-fで明示的に解除できるか。",
+      "chapter": 4,
+      "section": "4.5",
+      "pdf_page": 14,
+      "line_start": 19,
+      "line_end": 23,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:135-146"
+      ],
+      "source_lines": [
+        "There is an exception for programs whose output in certain cases is binary data. Sending",
+        "such output to a terminal is useless and can cause trouble. If such a program normally sends",
+        "its output to stdout, it should detect, in these cases, when the output is a terminal and give",
+        "an error message instead. The -f option should override this exception, thus permitting",
+        "the output to go to the terminal."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "標準出力は挨拶のテキストで、バイナリ出力の端末保護機能は扱わない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-036",
+      "check_en": "When binary stdout would go to a terminal, does the program normally issue an error instead of writing the binary data?",
+      "check_ja": "バイナリの標準出力が端末に向かう場合、通常はデータの出力を止めてエラーを表示するか。",
+      "chapter": 4,
+      "section": "4.5",
+      "pdf_page": 14,
+      "line_start": 19,
+      "line_end": 23,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:135-146"
+      ],
+      "source_lines": [
+        "There is an exception for programs whose output in certain cases is binary data. Sending",
+        "such output to a terminal is useless and can cause trouble. If such a program normally sends",
+        "its output to stdout, it should detect, in these cases, when the output is a terminal and give",
+        "an error message instead. The -f option should override this exception, thus permitting",
+        "the output to go to the terminal."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "標準出力に出す仕様はテキストの挨拶であり、バイナリ出力モードがない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-037",
+      "check_en": "When locating the executable, is PATH searched if argv[0] has no slash?",
+      "check_ja": "実行ファイルを探す際、argv[0]にスラッシュがなければPATHを検索するか。",
+      "chapter": 4,
+      "section": "4.6",
+      "pdf_page": 14,
+      "line_start": 40,
+      "line_end": 42,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:114-135"
+      ],
+      "source_lines": [
+        "If argv[0] does not contain a slash, it is a command name whose executable was found",
+        "via PATH. The program should search for that name in the directories in PATH, interpreting",
+        ". as the working directory that was current when the program started."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "実行ファイルの所在を求める処理がない。argv[0]は名称初期化に使用する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-038",
+      "check_en": "If associated files are missing beside a symbolic link, is the link target’s directory tried?",
+      "check_ja": "シンボリックリンクのある場所に関連ファイルがなければリンク先のディレクトリも調べるか。",
+      "chapter": 4,
+      "section": "4.6",
+      "pdf_page": 15,
+      "line_start": 9,
+      "line_end": 11,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:114-124"
+      ],
+      "source_lines": [
+        "If the invocation directory doesn’t contain what’s needed, but the executable file name",
+        "is a symbolic link, the program should try using the link target’s containing directory as",
+        "the invocation directory."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "実行ファイルの隣にある関連ファイルを探索する処理がない。翻訳は設定されたLOCALEDIRを使う。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-039",
+      "check_en": "Can GUI functionality also be controlled from the command line?",
+      "check_ja": "GUIの機能をコマンドラインからも操作できるか。",
+      "chapter": 4,
+      "section": "4.7",
+      "pdf_page": 15,
+      "line_start": 34,
+      "line_end": 36,
+      "result": "N/A",
+      "evidence": [
+        "hello/README:1-3",
+        "hello/doc/hello.texi:210-227"
+      ],
+      "source_lines": [
+        "In addition, please provide a command-line interface to control the functionality. (In",
+        "many cases, the graphical user interface can be a separate program which invokes the",
+        "command-line program.) This is so that the same jobs can be done from scripts."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "GUIを提供しない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-040",
+      "check_en": "Does the GUI interoperate with assistive technology such as screen readers?",
+      "check_ja": "GUIはスクリーンリーダーなどの支援技術と連携できるか。",
+      "chapter": 4,
+      "section": "4.7",
+      "pdf_page": 16,
+      "line_start": 2,
+      "line_end": 4,
+      "result": "N/A",
+      "evidence": [
+        "hello/README:1-3",
+        "hello/doc/hello.texi:210-227"
+      ],
+      "source_lines": [
+        "Please make your program interoperate with access technology such as screen readers (see",
+        "https://www.gnu.org/accessibility/accessibility.html). This should be automatic",
+        "if you use GTK+."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "GUIによる操作面を提供しない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-041",
+      "check_en": "Do single-letter options have equivalent long options with consistent meanings across programs?",
+      "check_ja": "1文字オプションに、プログラム間で意味が一貫した同等の長いオプションがあるか。",
+      "chapter": 4,
+      "section": "4.8",
+      "pdf_page": 16,
+      "line_start": 10,
+      "line_end": 17,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:60-61,75-98",
+        "tools/source.txt:1254-1255"
+      ],
+      "source_lines": [
+        "Please define long-named options that are equivalent to the single-letter Unix-style op-",
+        "tions. We hope to make GNU more user friendly this way. This is easy to do with the GNU",
+        "function getopt_long.",
+        "One of the advantages of long-named options is that they can be consistent from program",
+        "to program. For example, users should be able to expect the “verbose” option of any GNU",
+        "program which has one, to be spelled precisely ‘--verbose’. To achieve this uniformity,",
+        "look at the table of common long-option names when you choose the option names for your",
+        "program (see Section 4.10 [Option Table], page 15)."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "-gと-tはそれぞれ--greetingと--traditionalに対応する。-tの意味は同梱原典の長いオプション表のHelloの記載と一致する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-042",
+      "check_en": "Are both --help and --version supported?",
+      "check_ja": "--helpと--versionの両方に対応しているか。",
+      "chapter": 4,
+      "section": "4.8",
+      "pdf_page": 16,
+      "line_start": 23,
+      "line_end": 26,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:74-95"
+      ],
+      "source_lines": [
+        "All programs should support two standard options: ‘--version’ and ‘--help’. CGI",
+        "programs should accept these as command-line options, and also if given as the PATH_INFO;",
+        "for instance, visiting ‘http://example.org/p.cgi/--help’ in a browser should output the",
+        "same information as invoking ‘p.cgi --help’ from the command line."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "--helpと--versionの両方を長いオプション表に登録し、それぞれ専用の分岐を持つ。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-043",
+      "check_en": "Does --version print name, version, origin and legal status to stdout and exit successfully without normal processing or acting on other arguments?",
+      "check_ja": "--versionは名称、版、由来、法的情報を標準出力に表示し、他の引数や通常処理を実行せず正常終了するか。",
+      "chapter": 4,
+      "section": "4.8.1",
+      "pdf_page": 16,
+      "line_start": 28,
+      "line_end": 31,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:36-43,86-90",
+        "hello/bootstrap.conf:42"
+      ],
+      "source_lines": [
+        "The standard --version option should direct the program to print information about its",
+        "name, version, origin and legal status, all on standard output, and then exit successfully.",
+        "Other options and arguments should be ignored once this is seen, and the program should",
+        "not perform its normal function."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "固定名、パッケージ名と版を渡し、標準出力へ委ねて直ちに正常終了する。由来・法的情報の完全な出力は未確認。",
+      "follow_up_ja": "固定Gnulibでビルドし、--versionの全出力と引数併用時の終了状態を採取する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-044",
+      "check_en": "Is the program name in version output fixed independently of argv[0]?",
+      "check_ja": "バージョン表示のプログラム名はargv[0]に依存しない固定名か。",
+      "chapter": 4,
+      "section": "4.8.1",
+      "pdf_page": 16,
+      "line_start": 36,
+      "line_end": 38,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:36-37,87-90,114-117"
+      ],
+      "source_lines": [
+        "The program’s name should be a constant string; don’t compute it from argv[0]. The idea",
+        "is to state the standard or canonical name for the program, not its file name. There are",
+        "other ways to find out the precise file name where a command is found in PATH."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "version_etcのプログラム名引数は固定マクロhelloで、argv[0]に依存しない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-045",
+      "check_en": "Do separate copyright lines follow version information, followed by the license?",
+      "check_ja": "版情報の後に著作権表示を1件ずつ別行で記し、続いてライセンスを示すか。",
+      "chapter": 4,
+      "section": "4.8.1",
+      "pdf_page": 17,
+      "line_start": 9,
+      "line_end": 14,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:87-90",
+        "hello/bootstrap.conf:42"
+      ],
+      "source_lines": [
+        "The following line, after the version number line or lines, should be a copyright notice.",
+        "If more than one copyright notice is called for, put each on a separate line.",
+        "Next should follow a line stating the license, preferably using one of the abbreviations",
+        "below, and a brief statement that the program is free software, and that users are free to",
+        "copy and change it. Also mention that there is no warranty, to the extent permitted by",
+        "law. See recommended wording below."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "版表示はGnulibに委ねる。著作権表示の行順、ライセンス、無保証文を出力で検証できなかった。",
+      "follow_up_ja": "--versionの出力を原典指定の順序と照合する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-046",
+      "check_en": "Do translations preserve the English word “Copyright”?",
+      "check_ja": "翻訳でも「Copyright」を英語のまま保持しているか。",
+      "chapter": 4,
+      "section": "4.8.1",
+      "pdf_page": 17,
+      "line_start": 31,
+      "line_end": 35,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:87-90",
+        "hello/bootstrap.conf:42"
+      ],
+      "source_lines": [
+        "Translations of the above lines must preserve the validity of the copyright notices (see",
+        "Section 5.8 [Internationalization], page 41). If the translation’s character set supports it,",
+        "the ‘(C)’ should be replaced with the copyright symbol, as follows:",
+        "c ⃝",
+        "Write the word “Copyright” exactly like that, in English. Do not translate it into another"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "版の著作権ラベルはGnulib側で生成され、対象翻訳と生成出力は未確認。",
+      "follow_up_ja": "翻訳を有効にし、複数ロケールでCopyrightが保持されることを確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-047",
+      "check_en": "Does --help print brief usage to stdout and exit successfully without normal processing or acting on other arguments?",
+      "check_ja": "--helpは簡潔な使用法を標準出力に表示し、他の引数や通常処理を実行せず正常終了するか。",
+      "chapter": 4,
+      "section": "4.8.2",
+      "pdf_page": 18,
+      "line_start": 27,
+      "line_end": 29,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:45-68,94-95,135-146"
+      ],
+      "source_lines": [
+        "The standard --help option should output brief documentation for how to invoke the",
+        "program, on standard output, then exit successfully. Other options and arguments should",
+        "be ignored once this is seen, and the program should not perform its normal function."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "--helpは標準出力を渡して使用法を表示し、表示関数から正常終了する。挨拶を処理する箇所まで進まない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-048",
+      "check_en": "Is the bug reporting address near the end of help output?",
+      "check_ja": "ヘルプの末尾付近にバグ報告先があるか。",
+      "chapter": 4,
+      "section": "4.8.2",
+      "pdf_page": 18,
+      "line_start": 30,
+      "line_end": 36,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:63-67",
+        "hello/configure.ac:13-16"
+      ],
+      "source_lines": [
+        "Near the end of the ‘--help’ option’s output, please place lines giv-",
+        "ing the email address for bug reports, the package’s home page (normally",
+        "‘https://www.gnu.org/software/pkg’), and the general page for help using GNU",
+        "programs. The format should be like this:",
+        "Report bugs to: mailing-address",
+        "pkg home page: <https://www.gnu.org/software/pkg/>",
+        "General help using GNU software: <https://www.gnu.org/gethelp/>"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "ヘルプ末尾で報告先の表示を呼び出し、設定にバグ報告先とホームページを指定する。評価は設問の報告先を対象とする。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-049",
+      "check_en": "Does the host programmatically check the plug-in developer’s affirmation of appropriate licensing?",
+      "check_ja": "ホストはプラグイン開発者による適切なライセンスの表明をプログラムで確認するか。",
+      "chapter": 4,
+      "section": "4.9",
+      "pdf_page": 19,
+      "line_start": 10,
+      "line_end": 14,
+      "result": "N/A",
+      "evidence": [
+        "hello/Makefile.am:39-49",
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "Second, you should require plug-in developers to affirm that their plug-ins are released",
+        "under an appropriate license. This should be enforced with a simple programmatic check.",
+        "For GCC, again for example, a plug-in must define the global symbol plugin_is_GPL_",
+        "compatible, thus asserting that the plug-in is released under a GPL-compatible license",
+        "(see Section “Plugins” in GCC Internals)."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "プラグインを読み込むホスト機能がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-050",
+      "check_en": "Are new long option names absent from the table reported to bug-standards@gnu.org?",
+      "check_ja": "表にない新しい長いオプション名をbug-standards@gnu.orgに報告しているか。",
+      "chapter": 4,
+      "section": "4.10",
+      "pdf_page": 19,
+      "line_start": 24,
+      "line_end": 27,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:75-80",
+        "tools/source.txt"
+      ],
+      "source_lines": [
+        "Here is a table of long options used by GNU programs. It is surely incomplete, but we aim",
+        "to list all the options that a new program might want to be compatible with. If you use",
+        "names not already in the table, please send bug-standards@gnu.org a list of them, with",
+        "their meanings, so we can update the table."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "現行の--greetingは同梱原典のオプション表に見当たらない。追加時の報告履歴は確認できない。",
+      "follow_up_ja": "保守者の報告記録、または報告済みとする根拠を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-051",
+      "check_en": "If a GNU package needs a new OID slot, has it been requested from maintainers@gnu.org?",
+      "check_ja": "GNUパッケージに新しいOIDの割り当てが必要な場合、maintainers@gnu.orgに依頼したか。",
+      "chapter": 4,
+      "section": "4.11",
+      "pdf_page": 35,
+      "line_start": 10,
+      "line_end": 10,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:114-147",
+        "hello/doc/hello.texi:210-266"
+      ],
+      "source_lines": [
+        "If you need a new slot for your GNU package, write maintainers@gnu.org. Here is a"
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "OIDの登録・使用を必要とする機能がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-052",
+      "check_en": "Do tools for very large files avoid artificially limiting file size?",
+      "check_ja": "巨大なファイルを扱うツールで人為的なサイズ制限を避けているか。",
+      "chapter": 4,
+      "section": "4.12",
+      "pdf_page": 36,
+      "line_start": 17,
+      "line_end": 21,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:135-146"
+      ],
+      "source_lines": [
+        "However, for programs such as cat or tail, that can usefully operate on very large files,",
+        "it is important to avoid using a technique that would artificially limit the size of files it can",
+        "handle. If a program works by lines and could be applied to arbitrary user-supplied input",
+        "files, it should keep only a line in memory, because this is not very hard and users will want",
+        "to be able to operate on input files that are bigger than will fit in memory all at once."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "巨大ファイルを読み書きするツールではない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-053",
+      "check_en": "Can the program operate with read-only /usr and /etc except for configuration updates and explicit user requests described here?",
+      "check_ja": "本文にある設定更新と利用者の明示的な指定を除き、/usrと/etcが読み取り専用でも動作するか。",
+      "chapter": 4,
+      "section": "4.13",
+      "pdf_page": 36,
+      "line_start": 28,
+      "line_end": 34,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "Programs should be prepared to operate when /usr and /etc are read-only file systems.",
+        "Thus, if the program manages log files, lock files, backup files, score files, or any other files",
+        "which are modified for internal purposes, these files should not be stored in /usr or /etc.",
+        "There are two exceptions. /etc is used to store system configuration information; it is",
+        "reasonable for a program to modify files in /etc when its job is to update the system con-",
+        "figuration. Also, if the user explicitly asks to modify one file in a directory, it is reasonable",
+        "for the program to store other files in the same directory."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "通常処理は翻訳の参照と挨拶の標準出力であり、/usrや/etcへの書き込みを行う経路がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-054",
+      "check_en": "Are source lines at most 79 characters long?",
+      "check_ja": "ソースコードの各行は79文字以内か。",
+      "chapter": 5,
+      "section": "5.1",
+      "pdf_page": 37,
+      "line_start": 3,
+      "line_end": 4,
+      "result": "Yes",
+      "evidence": [
+        "audit-evidence/static.json",
+        "hello/src/hello.c",
+        "hello/src/system.h"
+      ],
+      "source_lines": [
+        "Please keep the length of source lines to 79 characters or less, for maximum readability in",
+        "the widest range of environments."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のCおよびヘッダー2ファイルに79文字を超える行の検出がなかった。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-054",
+        "check_en": "Are source lines at most 79 characters long?",
+        "check_ja": "ソースコードの各行は79文字以内か。",
+        "chapter": 5,
+        "section": "5.1",
+        "pdf_page": 37,
+        "line_start": 3,
+        "line_end": 4,
+        "scope": "C",
+        "level": "FAIL",
+        "test_ja": "Cソース・ヘッダーの79文字超過"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-055",
+      "check_en": "Does the opening brace of each C function body start in column one?",
+      "check_ja": "C関数本体の開始波括弧は第1桁にあるか。",
+      "chapter": 5,
+      "section": "5.1",
+      "pdf_page": 37,
+      "line_start": 5,
+      "line_end": 8,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:48-50,70-72,114-116"
+      ],
+      "source_lines": [
+        "It is important to put the open-brace that starts the body of a C function in column",
+        "one, so that they will start a defun. Several tools look for open-braces in column one to",
+        "find the beginnings of C functions. These tools will not work on code not formatted that",
+        "way."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "print_help、parse_options、mainの関数本体の開始波括弧はいずれも第1桁にある。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-055",
+        "check_en": "Does the opening brace of each C function body start in column one?",
+        "check_ja": "C関数本体の開始波括弧は第1桁にあるか。",
+        "chapter": 5,
+        "section": "5.1",
+        "pdf_page": 37,
+        "line_start": 5,
+        "line_end": 8,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "一般的な関数定義で開始波括弧が第1桁以外"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-056",
+      "check_en": "Are multiline expressions broken before the operator?",
+      "check_ja": "式を複数行に分ける際、演算子の前で改行しているか。",
+      "chapter": 5,
+      "section": "5.1",
+      "pdf_page": 38,
+      "line_start": 13,
+      "line_end": 16,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c",
+        "hello/src/system.h",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "When you split an expression into multiple lines, split it before an operator, not after",
+        "one. Here is the right way:",
+        "if (foo_this_is_long && bar > win (x, y, z)",
+        "&& remaining_condition)"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のCの確認範囲で、複数行式における行末二項演算子の違反を認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-056",
+        "check_en": "Are multiline expressions broken before the operator?",
+        "check_ja": "式を複数行に分ける際、演算子の前で改行しているか。",
+        "chapter": 5,
+        "section": "5.1",
+        "pdf_page": 38,
+        "line_start": 13,
+        "line_end": 16,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "行末の二項演算子候補"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-057",
+      "check_en": "Does the program begin with a short comment explaining its purpose?",
+      "check_ja": "プログラムの冒頭に目的を簡潔に説明するコメントがあるか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 3,
+      "line_end": 7,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:1"
+      ],
+      "source_lines": [
+        "Every program should start with a comment saying briefly what it is for. Example: ‘fmt",
+        "- filter for simple filling of text’. This comment should be at the top of the source",
+        "file containing the ‘main’ function of the program.",
+        "Also, please write a brief comment at the start of each source file, with the file name",
+        "and a line or two about the overall purpose of the file."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "プログラムの冒頭に挨拶を表示して終了するという目的を明記している。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-057",
+        "check_en": "Does the program begin with a short comment explaining its purpose?",
+        "check_ja": "プログラムの冒頭に目的を簡潔に説明するコメントがあるか。",
+        "chapter": 5,
+        "section": "5.2",
+        "pdf_page": 39,
+        "line_start": 3,
+        "line_end": 7,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "mainを定義するファイルの先頭コメント欠落"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-058",
+      "check_en": "Are GNU program comments written in English?",
+      "check_ja": "GNUプログラムのコメントは英語で書かれているか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 8,
+      "line_end": 10,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:1,36-67,86,119-143",
+        "hello/src/system.h:21-59"
+      ],
+      "source_lines": [
+        "Please write the comments in a GNU program in English, because English is the one",
+        "language that nearly all programmers in all countries can read. If you do not write English",
+        "well, please write comments in English as well as you can, then ask other people to help"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のCとヘッダーの実装コメントは英語で書かれている。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-059",
+      "check_en": "Does each function comment describe its behavior and the meaning and use of argument values?",
+      "check_ja": "各関数のコメントで動作と引数の値の意味や用途を説明しているか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 13,
+      "line_end": 20,
+      "result": "No",
+      "evidence": [
+        "hello/src/hello.c:45-49,70-112,114-147",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "Please put a comment on each function saying what the function does, what sorts of",
+        "arguments it gets, and what the possible values of arguments mean and are used for. It",
+        "is not necessary to duplicate in words the meaning of the C argument declarations, if a C",
+        "type is being used in its customary fashion. If there is anything nonstandard about its use",
+        "(such as an argument of type char * which is really the address of the second character of a",
+        "string, not the first), or any possible values that would not work the way one would expect",
+        "(such as, that strings containing newlines are not guaranteed to work), be sure to say so.",
+        "Also explain the significance of the return value, if there is one."
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "parse_optionsとmainに関数全体の説明がなく、parse_optionsのgreeting_msgを介した設定やエラー終了条件が関数コメントに記載されていない。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-059",
+        "check_en": "Does each function comment describe its behavior and the meaning and use of argument values?",
+        "check_ja": "各関数のコメントで動作と引数の値の意味や用途を説明しているか。",
+        "chapter": 5,
+        "section": "5.2",
+        "pdf_page": 39,
+        "line_start": 13,
+        "line_end": 20,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "一般的な関数定義の直前コメント欠落"
+      },
+      "static_findings": [
+        {
+          "number": 1,
+          "path": "src/hello.c",
+          "line": 70,
+          "detail": "parse_options",
+          "id": "GNU-059",
+          "check_en": "Does each function comment describe its behavior and the meaning and use of argument values?",
+          "check_ja": "各関数のコメントで動作と引数の値の意味や用途を説明しているか。",
+          "chapter": 5,
+          "section": "5.2",
+          "pdf_page": 39,
+          "line_start": 13,
+          "line_end": 20,
+          "scope": "C",
+          "level": "REVIEW",
+          "test_ja": "一般的な関数定義の直前コメント欠落"
+        },
+        {
+          "number": 3,
+          "path": "src/hello.c",
+          "line": 114,
+          "detail": "main",
+          "id": "GNU-059",
+          "check_en": "Does each function comment describe its behavior and the meaning and use of argument values?",
+          "check_ja": "各関数のコメントで動作と引数の値の意味や用途を説明しているか。",
+          "chapter": 5,
+          "section": "5.2",
+          "pdf_page": 39,
+          "line_start": 13,
+          "line_end": 20,
+          "scope": "C",
+          "level": "REVIEW",
+          "test_ja": "一般的な関数定義の直前コメント欠落"
+        }
+      ]
+    },
+    {
+      "id": "GNU-060",
+      "check_en": "Is each static variable documented by a comment?",
+      "check_ja": "各static変数に説明コメントがあるか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 34,
+      "line_end": 37,
+      "result": "No",
+      "evidence": [
+        "hello/src/hello.c:70-83",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "There should be a comment on each static variable as well, like this:",
+        "/* Nonzero means truncate lines in the display;",
+        "zero means continue them. */",
+        "int truncate_lines;"
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "静的記憶域のオプション表longoptsについて、その役割を説明するコメントがない。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-060",
+        "check_en": "Is each static variable documented by a comment?",
+        "check_ja": "各static変数に説明コメントがあるか。",
+        "chapter": 5,
+        "section": "5.2",
+        "pdf_page": 39,
+        "line_start": 34,
+        "line_end": 37,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "単純なstatic変数宣言の説明コメント欠落"
+      },
+      "static_findings": [
+        {
+          "number": 2,
+          "path": "src/hello.c",
+          "line": 75,
+          "detail": "",
+          "id": "GNU-060",
+          "check_en": "Is each static variable documented by a comment?",
+          "check_ja": "各static変数に説明コメントがあるか。",
+          "chapter": 5,
+          "section": "5.2",
+          "pdf_page": 39,
+          "line_start": 34,
+          "line_end": 37,
+          "scope": "C",
+          "level": "REVIEW",
+          "test_ja": "単純なstatic変数宣言の説明コメント欠落"
+        }
+      ]
+    },
+    {
+      "id": "GNU-061",
+      "check_en": "Except for short unnested conditions, does each #endif comment identify the condition and its polarity?",
+      "check_ja": "短く入れ子のない条件を除き、#endifのコメントで条件とその肯定・否定を示しているか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 38,
+      "line_end": 40,
+      "result": "No",
+      "evidence": [
+        "hello/src/system.h:18-19,39-45,68",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "Every ‘#endif’ should have a comment, except in the case of short conditionals (just a",
+        "few lines) that are not nested. The comment should state the condition of the conditional",
+        "that is ending, including its sense. ‘#else’ should have a comment describing the condition"
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "ENABLE_NLS分岐は外側のヘッダーガード内に入れ子になっており、閉じる#endifに条件と極性のコメントがない。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-061",
+        "check_en": "Except for short unnested conditions, does each #endif comment identify the condition and its polarity?",
+        "check_ja": "短く入れ子のない条件を除き、#endifのコメントで条件とその肯定・否定を示しているか。",
+        "chapter": 5,
+        "section": "5.2",
+        "pdf_page": 39,
+        "line_start": 38,
+        "line_end": 40,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "入れ子の条件で#endifのコメント欠落"
+      },
+      "static_findings": [
+        {
+          "number": 4,
+          "path": "src/system.h",
+          "line": 45,
+          "detail": "",
+          "id": "GNU-061",
+          "check_en": "Except for short unnested conditions, does each #endif comment identify the condition and its polarity?",
+          "check_ja": "短く入れ子のない条件を除き、#endifのコメントで条件とその肯定・否定を示しているか。",
+          "chapter": 5,
+          "section": "5.2",
+          "pdf_page": 39,
+          "line_start": 38,
+          "line_end": 40,
+          "scope": "C",
+          "level": "REVIEW",
+          "test_ja": "入れ子の条件で#endifのコメント欠落"
+        }
+      ]
+    },
+    {
+      "id": "GNU-062",
+      "check_en": "Are object, parameter and function return types explicitly declared?",
+      "check_ja": "オブジェクト、仮引数、関数の戻り値の型を明示しているか。",
+      "chapter": 5,
+      "section": "5.3",
+      "pdf_page": 40,
+      "line_start": 15,
+      "line_end": 17,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:48-50,70-83,114-139"
+      ],
+      "source_lines": [
+        "Please explicitly declare the types of all objects. For example, you should explicitly declare",
+        "all arguments to functions, and you should declare functions to return int rather than",
+        "omitting the int."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "変数、仮引数および戻り値の型が明示されている。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-063",
+      "check_en": "Do locals and parameters avoid shadowing global identifiers?",
+      "check_ja": "局所変数や仮引数が大域識別子を隠していないか。",
+      "chapter": 5,
+      "section": "5.3",
+      "pdf_page": 40,
+      "line_start": 39,
+      "line_end": 40,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:36-83,114-141",
+        "hello/src/system.h:39-66"
+      ],
+      "source_lines": [
+        "Don’t use local variables or parameters that shadow global identifiers. GCC’s ‘-Wshadow’",
+        "option can detect this problem."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のCで局所識別子と可視の大域識別子の衝突を認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-064",
+      "check_en": "Are braces used when an if-else is nested inside another if?",
+      "check_ja": "if内にif-elseを入れ子にする際、波括弧を使っているか。",
+      "chapter": 5,
+      "section": "5.3",
+      "pdf_page": 41,
+      "line_start": 8,
+      "line_end": 12,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:104-111,140-141"
+      ],
+      "source_lines": [
+        "When you have an if-else statement nested in another if statement, always put braces",
+        "around the if-else. Thus, never write like this:",
+        "if (foo)",
+        "if (bar)",
+        "win ();"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "引数失敗分岐は外側のifを波括弧で囲む。波括弧のないifの内部にif-elseは認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-065",
+      "check_en": "Are assignments in if conditions avoided where possible?",
+      "check_ja": "ifの条件式内の代入をできる限り避けているか。",
+      "chapter": 5,
+      "section": "5.3",
+      "pdf_page": 41,
+      "line_start": 41,
+      "line_end": 44,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:83,104-111,140-141",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "Try to avoid assignments inside if-conditions (assignments inside while-conditions are",
+        "ok). For example, don’t write this:",
+        "if ((foo = (char *) malloc (sizeof *foo)) == NULL)",
+        "fatal (\"virtual memory exhausted\");"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "ifの条件式に代入はない。getopt_longの代入はforの走査条件にある。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-065",
+        "check_en": "Are assignments in if conditions avoided where possible?",
+        "check_ja": "ifの条件式内の代入をできる限り避けているか。",
+        "chapter": 5,
+        "section": "5.3",
+        "pdf_page": 41,
+        "line_start": 41,
+        "line_end": 44,
+        "scope": "C",
+        "level": "REVIEW",
+        "test_ja": "if条件式中の代入"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-066",
+      "check_en": "Do GNU variable and function names convey their meaning in English?",
+      "check_ja": "GNUの変数名と関数名は意味が伝わる英語になっているか。",
+      "chapter": 5,
+      "section": "5.4",
+      "pdf_page": 42,
+      "line_start": 7,
+      "line_end": 12,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:48-49,70-83,119-141"
+      ],
+      "source_lines": [
+        "The names of global variables and functions in a program serve as comments of a sort. So",
+        "don’t choose terse names—instead, look for names that give useful information about the",
+        "meaning of the variable or function. In a GNU program, names should be English, like",
+        "other comments.",
+        "Local variable names can be shorter, because they are used only within one context,",
+        "where (presumably) comments explain their purpose."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "greeting_msg、parse_options、print_helpなどが意味を示し、短い局所名は用途の限定された変数として使われる。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-067",
+      "check_en": "Are words in identifiers separated by underscores?",
+      "check_ja": "識別子内の単語をアンダースコアで区切っているか。",
+      "chapter": 5,
+      "section": "5.4",
+      "pdf_page": 42,
+      "line_start": 16,
+      "line_end": 20,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:36-49,70-71",
+        "hello/src/system.h:60"
+      ],
+      "source_lines": [
+        "Please use underscores to separate words in a name, so that the Emacs word commands",
+        "can be useful within them. Stick to lower case; reserve upper case for macros and enum",
+        "constants, and for name-prefixes that follow a uniform convention.",
+        "For example, you should use names like ignore_space_change_flag; don’t use names",
+        "like iCantReadThis."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前の複数語識別子はPROGRAM_NAME、print_help、parse_options、emit_try_helpなどアンダースコアで区切られている。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-068",
+      "check_en": "Are option flags named for their meaning instead of their option letter?",
+      "check_ja": "オプション指定を表す変数はオプションの文字ではなく意味に基づいて命名されているか。",
+      "chapter": 5,
+      "section": "5.4",
+      "pdf_page": 42,
+      "line_start": 21,
+      "line_end": 25,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:70-98"
+      ],
+      "source_lines": [
+        "Variables that indicate whether command-line options have been specified should be",
+        "named after the meaning of the option, not after the option-letter. A comment should state",
+        "both the exact meaning of the option and its letter. For example,",
+        "/* Ignore changes in horizontal whitespace (-b). */",
+        "int ignore_space_change_flag;"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "オプションの効果はgreeting_msgに保持し、専用値はOPT_HELP、OPT_VERSIONと命名している。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-069",
+      "check_en": "Are higher-level interfaces such as readdir used when available to avoid depending on internal formats?",
+      "check_ja": "readdirなどの上位インターフェースがあれば使い、内部形式への依存を避けているか。",
+      "chapter": 5,
+      "section": "5.5",
+      "pdf_page": 43,
+      "line_start": 21,
+      "line_end": 22,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "Avoid using the format of semi-internal data bases (e.g., directories) when there is a",
+        "higher-level alternative (readdir)."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "ディレクトリやその他の内部ファイル形式を直接走査する機能がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-070",
+      "check_en": "Does the code avoid assuming that an int starts with its least significant byte?",
+      "check_ja": "intの先頭が最下位バイトだと仮定していないか。",
+      "chapter": 5,
+      "section": "5.6",
+      "pdf_page": 44,
+      "line_start": 18,
+      "line_end": 21,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:73-83,135-141"
+      ],
+      "source_lines": [
+        "Don’t assume that the address of an int object is also the address of its least-significant",
+        "byte. This is false on big-endian machines. Thus, don’t make the following mistake:",
+        "int c;",
+        "..."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "整数の先頭バイトを参照するコードがなく、文字幅等は型と標準関数で扱う。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-071",
+      "check_en": "Are pointer-to-integer casts avoided where possible?",
+      "check_ja": "ポインタから整数へのキャストを可能な限り避けているか。",
+      "chapter": 5,
+      "section": "5.6",
+      "pdf_page": 44,
+      "line_start": 32,
+      "line_end": 35,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/hello.c:87-89,135-141",
+        "hello/src/system.h"
+      ],
+      "source_lines": [
+        "Avoid casting pointers to integers if you can. Such casts greatly reduce portability, and",
+        "in most programs they are easy to avoid. In the cases where casting pointers to integers is",
+        "essential—such as, a Lisp interpreter which stores type information as well as an address in",
+        "one word—you’ll have to make explicit provisions to handle different word sizes. You will"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のCソースにポインタから整数へのキャストを認めなかった。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-072",
+      "check_en": "Are standard system interfaces used where practical?",
+      "check_ja": "可能な範囲で標準のシステムインターフェースを使っているか。",
+      "chapter": 5,
+      "section": "5.7",
+      "pdf_page": 45,
+      "line_start": 2,
+      "line_end": 6,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/system.h:21-35",
+        "hello/src/hello.c:119-146"
+      ],
+      "source_lines": [
+        "Hence, there is little reason to support old C or non-POSIX systems, and you may",
+        "want to take advantage of standard C and POSIX to write clearer, more portable, or faster",
+        "code. You should use standard interfaces where possible; but if GNU extensions make your",
+        "program more maintainable, powerful, or otherwise better, don’t hesitate to use them. In",
+        "any case, don’t make your own declaration of system functions; that’s a recipe for conflict."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "ロケール、文字列、入出力に標準インターフェースを使い、POSIX機能の不足はGnulibで補う方針がある。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-073",
+      "check_en": "Does the program use GNU gettext for translation?",
+      "check_ja": "プログラムの翻訳にGNU gettextを使っているか。",
+      "chapter": 5,
+      "section": "5.8",
+      "pdf_page": 45,
+      "line_start": 29,
+      "line_end": 33,
+      "result": "Yes",
+      "evidence": [
+        "hello/configure.ac:64-69",
+        "hello/src/system.h:39-48",
+        "hello/src/hello.c:119-127",
+        "hello/po/POTFILES.in"
+      ],
+      "source_lines": [
+        "5.8 Internationalization",
+        "GNU has a library called GNU gettext that makes it easy to translate the messages in a",
+        "program into various languages. You should use this library in every program. Use English",
+        "for the messages as they appear in the program, and let gettext provide the way to translate",
+        "them into other languages."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "GNU gettextを構成し、翻訳対象を_()でマークし、実行時にドメインを設定する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-074",
+      "check_en": "When non-ASCII characters are needed, is one encoding used consistently within each file?",
+      "check_ja": "非ASCII文字が必要な場合、少なくとも各ファイル内で文字エンコーディングを統一しているか。",
+      "chapter": 5,
+      "section": "5.9",
+      "pdf_page": 47,
+      "line_start": 15,
+      "line_end": 16,
+      "result": "No",
+      "evidence": [
+        "hello/po/ChangeLog:141,196,243,279",
+        "audit-evidence/local-checks.txt"
+      ],
+      "source_lines": [
+        "If you need to use non-ASCII characters, you should normally stick with one encoding,",
+        "certainly within a single file. UTF-8 is likely to be the best choice."
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "同じ po/ChangeLog の同一人物名がUTF-8バイト列と単バイトの非UTF-8表記で混在している。旧履歴の別ファイルにある単バイト表記はファイル内混在の根拠に含めない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-075",
+      "check_en": "In the C locale, are quotation marks in user messages plain ASCII?",
+      "check_ja": "Cロケールで利用者向けメッセージの引用符にASCII文字を使っているか。",
+      "chapter": 5,
+      "section": "5.10",
+      "pdf_page": 47,
+      "line_start": 18,
+      "line_end": 21,
+      "result": "",
+      "evidence": [
+        "hello/src/system.h:60-65",
+        "hello/src/hello.c:104-109",
+        "hello/tests/operand-1"
+      ],
+      "source_lines": [
+        "In the C locale, the output of GNU programs should stick to plain ASCII for quotation char-",
+        "acters in messages to users: preferably 0x22 (‘\"’) or 0x27 (‘'’) for both opening and closing",
+        "quotes. Although GNU programs traditionally used 0x60 (‘`’) for opening and 0x27 (‘'’)",
+        "for closing quotes, nowadays quotes ‘`like this'’ are typically rendered asymmetrically,"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "直接実装した案内の引用符はASCII。余剰オペランドの引用はGnulibに委ね、Cロケールの実行出力がない。",
+      "follow_up_ja": "LC_ALL=Cで引用を伴う診断を実行し、出力バイトを確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-076",
+      "check_en": "Is mmap tried per file with a read/write fallback on failure?",
+      "check_ja": "ファイルごとにmmapを試し、失敗時はreadやwriteに切り替えるか。",
+      "chapter": 5,
+      "section": "5.11",
+      "pdf_page": 47,
+      "line_start": 37,
+      "line_end": 41,
+      "result": "N/A",
+      "evidence": [
+        "hello/src/hello.c:114-147"
+      ],
+      "source_lines": [
+        "If you use mmap to read or write files, don’t assume it either works on all files or fails for all",
+        "files. It may work on some files and fail on others.",
+        "The proper way to use mmap is to try it on the specific file for which you want to use",
+        "it—and if mmap doesn’t work, fall back on doing the job in another way using read and",
+        "write."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "ファイルを処理する機能がなく、mmapとread・writeを切り替える場面がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-077",
+      "check_en": "Does the GNU package provide Texinfo documentation for learning and reference?",
+      "check_ja": "GNUパッケージに学習用と参照用を兼ねたTexinfo文書があるか。",
+      "chapter": 6,
+      "section": "6.1",
+      "pdf_page": 48,
+      "line_start": 12,
+      "line_end": 15,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:58-64,68-75,183-266,312-315",
+        "hello/doc/local.mk:19-22"
+      ],
+      "source_lines": [
+        "Every GNU package should (ideally) have documentation in Texinfo both for reference and",
+        "for learners. Texinfo makes it possible to produce a good quality formatted book, using",
+        "T EX, and to generate an Info file. It is also possible to generate HTML output from Texinfo",
+        "source. See the Texinfo manual, either the hardcopy, or the on-line version available through"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "Texinfoマニュアルに概要、使用例、起動方法、索引があり、ビルド対象に登録されている。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-077",
+        "check_en": "Does the GNU package provide Texinfo documentation for learning and reference?",
+        "check_ja": "GNUパッケージに学習用と参照用を兼ねたTexinfo文書があるか。",
+        "chapter": 6,
+        "section": "6.1",
+        "pdf_page": 48,
+        "line_start": 12,
+        "line_end": 15,
+        "scope": "tree",
+        "level": "REVIEW",
+        "test_ja": "Texinfoファイルが見つからない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-078",
+      "check_en": "Does the manual cover every command and command-line option with usage examples?",
+      "check_ja": "マニュアルはすべてのコマンドとコマンドラインオプションを網羅し、使用例を示しているか。",
+      "chapter": 6,
+      "section": "6.1",
+      "pdf_page": 49,
+      "line_start": 18,
+      "line_end": 21,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:183-266",
+        "hello/src/hello.c:74-83"
+      ],
+      "source_lines": [
+        "The manual which discusses a program should certainly document all of the program’s",
+        "command-line options and all of its commands. It should give examples of their use. But",
+        "don’t organize the manual as a list of features. Instead, organize it logically, by subtopics.",
+        "Address the questions that a user will ask when thinking about the job that the program"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "唯一のコマンドと実装される四つの長いオプション、短い別名および使用例を収録している。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-079",
+      "check_en": "Does the manual provide an index for reference lookup?",
+      "check_ja": "マニュアルに参照用の索引があるか。",
+      "chapter": 6,
+      "section": "6.1",
+      "pdf_page": 49,
+      "line_start": 39,
+      "line_end": 43,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:9-11,230-258,312-315"
+      ],
+      "source_lines": [
+        "To serve as a reference, a manual should have an Index that lists all the functions,",
+        "variables, options, and important concepts that are part of the program. One combined",
+        "Index should do for a short manual, but sometimes for a complex package it is better to use",
+        "multiple indices. The Texinfo manual includes advice on preparing good index entries, see",
+        "Section “Making Index Entries” in GNU Texinfo, and see Section “Defining the Entries of"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "概念索引を生成するprintindexがあり、オプション索引の項目も概念索引にまとめている。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-079",
+        "check_en": "Does the manual provide an index for reference lookup?",
+        "check_ja": "マニュアルに参照用の索引があるか。",
+        "chapter": 6,
+        "section": "6.1",
+        "pdf_page": 49,
+        "line_start": 39,
+        "line_end": 43,
+        "scope": "Texinfo",
+        "level": "REVIEW",
+        "test_ja": "Texinfo全体に@printindexがない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-080",
+      "check_en": "Does the manual list an email address for reporting errors in the text?",
+      "check_ja": "マニュアルに本文の誤りを報告するメールアドレスがあるか。",
+      "chapter": 6,
+      "section": "6.1",
+      "pdf_page": 50,
+      "line_start": 4,
+      "line_end": 5,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:269-281"
+      ],
+      "source_lines": [
+        "Please include an email address in the manual for where to report bugs in the text of the",
+        "manual."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "マニュアルにバグ報告の章と連絡先メールアドレスがある。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-080",
+        "check_en": "Does the manual list an email address for reporting errors in the text?",
+        "check_ja": "マニュアルに本文の誤りを報告するメールアドレスがあるか。",
+        "chapter": 6,
+        "section": "6.1",
+        "pdf_page": 50,
+        "line_start": 4,
+        "line_end": 5,
+        "scope": "Texinfo",
+        "level": "REVIEW",
+        "test_ja": "Texinfo全体にメールアドレスが見つからない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-081",
+      "check_en": "Does English documentation describe erroneous input as “invalid” instead of “illegal”?",
+      "check_ja": "英文書では誤った入力を「illegal」ではなく「invalid」と表現しているか。",
+      "chapter": 6,
+      "section": "6.1",
+      "pdf_page": 50,
+      "line_start": 9,
+      "line_end": 10,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi",
+        "hello/README",
+        "hello/src/ChangeLog:313"
+      ],
+      "source_lines": [
+        "Please do not use the term “illegal” to refer to erroneous input to a computer program.",
+        "Please use “invalid” for this, and reserve the term “illegal” for activities prohibited by law."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "利用者向け英文の確認範囲で誤入力をillegalと呼ぶ記載を認めなかった。旧履歴にある用例はCの型の組合せを指す。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-081",
+        "check_en": "Does English documentation describe erroneous input as “invalid” instead of “illegal”?",
+        "check_ja": "英文書では誤った入力を「illegal」ではなく「invalid」と表現しているか。",
+        "chapter": 6,
+        "section": "6.1",
+        "pdf_page": 50,
+        "line_start": 9,
+        "line_end": 10,
+        "scope": "Texinfo",
+        "level": "REVIEW",
+        "test_ja": "illegal input等の表現"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-082",
+      "check_en": "Does the manual explain concepts in context instead of merely collecting documentation strings?",
+      "check_ja": "マニュアルは説明文字列を集めるだけでなく、文脈に沿って概念を説明しているか。",
+      "chapter": 6,
+      "section": "6.2",
+      "pdf_page": 50,
+      "line_start": 21,
+      "line_end": 30,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:68-95,183-206,264-266"
+      ],
+      "source_lines": [
+        "Some programming systems, such as Emacs, provide a documentation string for each func-",
+        "tion, command or variable. You may be tempted to write a reference manual by compiling",
+        "the documentation strings and writing a little additional text to go around them—but",
+        "you must not do it. That approach is a fundamental mistake. The text of well-written",
+        "documentation strings will be entirely wrong for a manual.",
+        "A documentation string needs to stand alone—when it appears on the screen, there will",
+        "be no other text to introduce or explain it. Meanwhile, it can be rather informal in style.",
+        "The text describing a function or variable in a manual must not stand alone; it appears",
+        "in the context of a section or subsection. Other text at the beginning of the section should",
+        "explain some of the concepts, and should often make some general points that apply to"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "概要、サンプル出力、引数の優先順位を独立した文脈で説明している。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-083",
+      "check_en": "Do the title page and Top node identify the documented version?",
+      "check_ja": "表題ページとTopノードの両方に対象バージョンがあるか。",
+      "chapter": 6,
+      "section": "6.3",
+      "pdf_page": 50,
+      "line_start": 38,
+      "line_end": 40,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:38-55"
+      ],
+      "source_lines": [
+        "The title page of the manual should state the version of the programs or packages docu-",
+        "mented in the manual. The Top node of the manual should also contain this information.",
+        "If the manual is changing more frequently than or independent of the program, also state a"
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "表題ページとTopノードの両方でVERSIONを参照する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-084",
+      "check_en": "For GNU manuals longer than a few pages, is the GNU Free Documentation License used?",
+      "check_ja": "数ページを超えるGNUマニュアルにGNU自由文書ライセンスを使っているか。",
+      "chapter": 6,
+      "section": "6.4",
+      "pdf_page": 51,
+      "line_start": 13,
+      "line_end": 16,
+      "result": "Yes",
+      "evidence": [
+        "hello/doc/hello.texi:14-28,306-309"
+      ],
+      "source_lines": [
+        "Please use the GNU Free Documentation License for all GNU manuals that are more than",
+        "a few pages long. Likewise for a collection of short documents—you only need one copy of",
+        "the GNU FDL for the whole collection. For a single short document, you can use a very",
+        "permissive non-copyleft license, to avoid taking up space with a long license."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "マニュアルにGNU FDL 1.3以降の許諾を表示し、ライセンスの本文を取り込む。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-085",
+      "check_en": "Does the title page credit the principal human writers as authors?",
+      "check_ja": "表題ページに主な執筆者本人を著者として記載しているか。",
+      "chapter": 6,
+      "section": "6.5",
+      "pdf_page": 51,
+      "line_start": 24,
+      "line_end": 26,
+      "result": "No",
+      "evidence": [
+        "hello/doc/hello.texi:38-45,168-180"
+      ],
+      "source_lines": [
+        "Please credit the principal human writers of the manual as the authors, on the title page",
+        "of the manual. If a company sponsored the work, thank the company in a suitable place in",
+        "the manual, but do not cite the company as an author."
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "表題ページの著者欄がGNU Hello Developersという団体名義で、マニュアルの主な執筆者を個人として記載していない。本文のプログラム作者一覧は表題ページの記載要件を満たさない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-086",
+      "check_en": "When the FSF publishes a printed manual, does the online manual open with availability and ordering information?",
+      "check_ja": "FSFが印刷版を発行する場合、オンライン版の冒頭で入手方法を案内しているか。",
+      "chapter": 6,
+      "section": "6.6",
+      "pdf_page": 51,
+      "line_start": 28,
+      "line_end": 32,
+      "result": "",
+      "evidence": [
+        "hello/doc/hello.texi:29-31,38-56"
+      ],
+      "source_lines": [
+        "The FSF publishes some GNU manuals in printed form. To encourage sales of these man-",
+        "uals, the on-line versions of the manual should mention at the very start that the printed",
+        "manual is available and should point at information for getting it—for instance, with a link",
+        "to the page https://www.gnu.org/order/order.html. This should not be included in the",
+        "printed manual, though, because there it is redundant."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "マニュアル冒頭に印刷版の購入案内がない。FSFがこのマニュアルの印刷版を発行しているかはローカル資料から確定できない。",
+      "follow_up_ja": "FSFによる印刷版発行の有無を確認する。発行があればオンライン版の冒頭案内を評価する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-087",
+      "check_en": "Does NEWS prepend noteworthy user-visible changes by version while retaining earlier entries?",
+      "check_ja": "NEWSの先頭に利用者に関係する主な変更を版ごとに追加し、過去の記載も残しているか。",
+      "chapter": 6,
+      "section": "6.7",
+      "pdf_page": 51,
+      "line_start": 36,
+      "line_end": 40,
+      "result": "Yes",
+      "evidence": [
+        "hello/NEWS:1-44,150-158"
+      ],
+      "source_lines": [
+        "In addition to its manual, the package should have a file named NEWS which contains a list",
+        "of user-visible changes worth mentioning. In each new release, add items to the front of the",
+        "file and identify the version they pertain to. Don’t discard old items; leave them in the file",
+        "after the newer items. This way, a user upgrading from any previous version can see what",
+        "is new."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "開発中の記載と直近リリースの利用者向け変更が先頭側にあり、旧版の記載も残っている。",
+      "follow_up_ja": "",
+      "automated_check": {
+        "id": "GNU-087",
+        "check_en": "Does NEWS prepend noteworthy user-visible changes by version while retaining earlier entries?",
+        "check_ja": "NEWSの先頭に利用者に関係する主な変更を版ごとに追加し、過去の記載も残しているか。",
+        "chapter": 6,
+        "section": "6.7",
+        "pdf_page": 51,
+        "line_start": 36,
+        "line_end": 40,
+        "scope": "tree",
+        "level": "REVIEW",
+        "test_ja": "トップにNEWSが見つからない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-088",
+      "check_en": "Does the change log accurately describe all source file changes in sufficient detail?",
+      "check_ja": "変更履歴はソースファイルの全変更を十分な詳しさで正確に説明しているか。",
+      "chapter": 6,
+      "section": "6.8",
+      "pdf_page": 52,
+      "line_start": 5,
+      "line_end": 12,
+      "result": "",
+      "evidence": [
+        "hello/ChangeLog.O:1-45",
+        "hello/Makefile.am:123-138",
+        "audit-evidence/environment.txt"
+      ],
+      "source_lines": [
+        "Keep a change log to describe all the changes made to program source files. The purpose of",
+        "this is so that people investigating bugs in the future will know about the changes that might",
+        "have introduced the bug. Often a new bug can be found by looking at what was recently",
+        "changed. More importantly, change logs can help you eliminate conceptual inconsistencies",
+        "between different parts of a program, by giving you a history of how the conflicting concepts",
+        "arose, who they came from, and why the conflicting changes were made.",
+        "Therefore, change logs should be detailed enough and accurate enough to provide the",
+        "information commonly required for such software forensics. Specifically, change logs should"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "旧履歴とGitからの変更履歴生成規則があり、直近の確認標本に変更説明がある。履歴が浅く、全変更の網羅性・正確性は未確定。",
+      "follow_up_ja": "完全な履歴か生成済みChangeLogを取得し、主要変更と差分を突き合わせる。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-089",
+      "check_en": "Do change log entries open with a one-line sentence summarizing the changeset?",
+      "check_ja": "変更履歴の各項目は一連の変更を要約した1行の文で始まるか。",
+      "chapter": 6,
+      "section": "6.8.1",
+      "pdf_page": 53,
+      "line_start": 9,
+      "line_end": 13,
+      "result": "No",
+      "evidence": [
+        "hello/ChangeLog.O:1-13,19-29",
+        "audit-evidence/environment.txt"
+      ],
+      "source_lines": [
+        "It is a good idea to start the change log entry with a header line: a single line that is a",
+        "complete sentence which summarizes the changeset. If you keep the change log in a VCS,",
+        "this should be a requirement, as VCS commands that show the change log in abbreviated",
+        "form, such as git log --oneline, treat the header line specially. (In a ChangeLog file,",
+        "the header line follows a line that says who was the author of the change and when it was"
+      ],
+      "evaluation_ja": "不適合",
+      "reason_ja": "直近コミットの見出しには変更の要約がある。一方、旧ChangeLog.Oの冒頭項目は著者行に続いてファイル別の列挙から始まり、変更一式の一行要約がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-090",
+      "check_en": "When committing another person’s change, is the actual author recorded using version control features?",
+      "check_ja": "他者の変更をコミットする際、バージョン管理機能で実際の作者を記録しているか。",
+      "chapter": 6,
+      "section": "6.8.2",
+      "pdf_page": 56,
+      "line_start": 5,
+      "line_end": 6,
+      "result": "",
+      "evidence": [
+        "audit-evidence/environment.txt",
+        "hello/README:43-60"
+      ],
+      "source_lines": [
+        "When committing someone else’s changes into a VCS, use the VCS features to specify",
+        "the author. For example, with Git, use git commit --author=author."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "Gitに著者とコミッターの記録欄があり、標本にも値がある。値が実際の作者と一致することは全対象について検証できない。",
+      "follow_up_ja": "他者のパッチを取り込んだ代表例を投稿原本・承認と照合する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-091",
+      "check_en": "When a simple calling convention change is logged collectively, does the entry for the called function note that all callers were updated?",
+      "check_ja": "単純な呼び出し方法の変更をまとめて記録する場合、呼び出される関数の項目に全呼び出し元の更新を記しているか。",
+      "chapter": 6,
+      "section": "6.8.3",
+      "pdf_page": 56,
+      "line_start": 21,
+      "line_end": 26,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:123-138",
+        "audit-evidence/environment.txt"
+      ],
+      "source_lines": [
+        "When you change the calling sequence of a function in a simple fashion, and you change",
+        "all the callers of the function to use the new calling sequence, there is no need to make",
+        "individual entries for all the callers that you changed. Just write in the entry for the",
+        "function being called, “All callers changed”—like this:",
+        "* keyboard.c (Fcommand_execute): New arg SPECIAL.",
+        "All callers changed."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "単純な呼び出し方法変更を一括記載した事例の適用有無を浅い履歴から確定できない。",
+      "follow_up_ja": "完全な履歴から対象事例を抽出し、全呼出元の扱いと記載を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-092",
+      "check_en": "Are conditions on changes indicated in square brackets in the log?",
+      "check_ja": "条件付きの変更では履歴に条件名を角括弧で囲んで示しているか。",
+      "chapter": 6,
+      "section": "6.8.4",
+      "pdf_page": 57,
+      "line_start": 13,
+      "line_end": 17,
+      "result": "Yes",
+      "evidence": [
+        "hello/src/system.h:39-45",
+        "audit-evidence/nls-change.txt"
+      ],
+      "source_lines": [
+        "Many changes are conditional as well: sometimes you add a new variable, or function,",
+        "or even a new program or library, which is entirely dependent on a build-time condition. It",
+        "is useful to indicate in the change log the conditions for which a change applies.",
+        "Our convention for indicating conditional changes is to use square brackets around the",
+        "name of the condition."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "確認したNLSの条件付きマクロ変更では、該当する変更記述が条件名を角括弧で明示している。判定はGit上の確認事例に基づく。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-093",
+      "check_en": "When identifying a changed part of a function, is its role described in angle brackets?",
+      "check_ja": "関数内の変更箇所を特定する際、その役割を山括弧で囲んで記しているか。",
+      "chapter": 6,
+      "section": "6.8.5",
+      "pdf_page": 57,
+      "line_start": 40,
+      "line_end": 42,
+      "result": "",
+      "evidence": [
+        "hello/ChangeLog.O",
+        "audit-evidence/environment.txt"
+      ],
+      "source_lines": [
+        "Indicate the part of a function which changed by using angle brackets enclosing an indication",
+        "of what the changed part does. Here is an entry for a change in the part of the function",
+        "sh-while-getopts that deals with sh commands:"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "関数内の部分を役割で特定する必要がある変更と、通常の関数単位の変更の区分を完全な履歴で確認できていない。",
+      "follow_up_ja": "長い関数内の特定部分を変更した履歴例を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-094",
+      "check_en": "Does an unmaintained man page direct readers near the start to the more authoritative Texinfo manual and explain how to access it?",
+      "check_ja": "保守していないmanページの冒頭付近でその旨を伝え、優先すべきTexinfoマニュアルと参照方法を案内しているか。",
+      "chapter": 6,
+      "section": "6.9",
+      "pdf_page": 58,
+      "line_start": 17,
+      "line_end": 20,
+      "result": "N/A",
+      "evidence": [
+        "hello/configure.ac:43-58",
+        "hello/Makefile.am:54-68",
+        "hello/man/hello.x"
+      ],
+      "source_lines": [
+        "When a program changes only a little, you may feel that the discrepancies are small",
+        "enough that the man page remains useful without updating. If so, put a prominent note",
+        "near the beginning of the man page stating that you don’t maintain it and that the Texinfo",
+        "manual is more authoritative. The note should say how to access the Texinfo documentation."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "manページはGitからのビルドで現行の実行ファイルから生成される構成で、保守されていない固定manページを前提にしていない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-095",
+      "check_en": "Do man pages include a copyright statement and a free license?",
+      "check_ja": "manページに著作権表示と自由なライセンスが含まれているか。",
+      "chapter": 6,
+      "section": "6.9",
+      "pdf_page": 58,
+      "line_start": 21,
+      "line_end": 23,
+      "result": "",
+      "evidence": [
+        "hello/man/hello.x:1-8",
+        "hello/Makefile.am:59-65"
+      ],
+      "source_lines": [
+        "Be sure that man pages include a copyright statement and free license. The simple",
+        "all-permissive license is appropriate for simple man pages (see Section “License Notices for",
+        "Other Files” in Information for GNU Maintainers)."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "生成用の追加文にはライセンス表示がなく、最終ページが実行ファイルの版表示をどう取り込むかは未検証。",
+      "follow_up_ja": "生成したhello.1で著作権表示と自由なライセンスの記載を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-096",
+      "check_en": "When consulting nonfree documentation, is copying its outline, wording, tables and examples avoided?",
+      "check_ja": "不自由な文書を参照する際、構成、文言、表、例の転用を避けているか。",
+      "chapter": 6,
+      "section": "6.10",
+      "pdf_page": 58,
+      "line_start": 32,
+      "line_end": 37,
+      "result": "",
+      "evidence": [
+        "hello/doc/hello.texi:68-147",
+        "hello/README:69-72"
+      ],
+      "source_lines": [
+        "It is ok to use these documents for reference, just as the author of a new algebra textbook",
+        "can read other books on algebra. A large portion of any non-fiction book consists of facts,",
+        "in this case facts about how a certain program works, and these facts are necessarily the",
+        "same for everyone who writes about the subject. But be careful not to copy your outline",
+        "structure, wording, tables or examples from preexisting nonfree documentation. Copying",
+        "from free documentation may be ok; please check with the FSF about the individual case."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "現在の文書と外部参照は確認できるが、作成過程で参照した文書と転用の有無は確定できない。",
+      "follow_up_ja": "執筆者が参照した外部資料と必要に応じて対応箇所の比較結果を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-097",
+      "check_en": "Does the GNU distribution include a configure shell script that records options affecting compilation?",
+      "check_ja": "GNU配布物に、コンパイルに影響する設定を記録するconfigureシェルスクリプトがあるか。",
+      "chapter": 7,
+      "section": "7.1",
+      "pdf_page": 59,
+      "line_start": 5,
+      "line_end": 8,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:1,25-37,68-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Each GNU distribution should come with a shell script named configure. This script is",
+        "given arguments which describe the kind of machine and system you want to compile the",
+        "program for. The configure script must record the configuration options so that they",
+        "affect compilation."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "configure.acは生成手順を備える。展開済み配布物のconfigureは未確認。",
+      "follow_up_ja": "同一コミットの配布アーカイブを展開し、configureを確認する。",
+      "automated_check": {
+        "id": "GNU-097",
+        "check_en": "Does the GNU distribution include a configure shell script that records options affecting compilation?",
+        "check_ja": "GNU配布物に、コンパイルに影響する設定を記録するconfigureシェルスクリプトがあるか。",
+        "chapter": 7,
+        "section": "7.1",
+        "pdf_page": 59,
+        "line_start": 5,
+        "line_end": 8,
+        "scope": "dist",
+        "level": "FAIL",
+        "test_ja": "トップにconfigureがない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-098",
+      "check_en": "If configure generates Makefile, can the Makefile target rerun configure with the previous settings when its inputs change?",
+      "check_ja": "configureがMakefileを生成する場合、入力変更時にMakefileターゲットで前回の設定を使ってconfigureを再実行できるか。",
+      "chapter": 7,
+      "section": "7.1",
+      "pdf_page": 59,
+      "line_start": 22,
+      "line_end": 25,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:68-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "If configure does write the Makefile, then Makefile should have a target named",
+        "Makefile which causes configure to be rerun, setting up the same configuration that",
+        "was set up last time. The files that configure reads should be listed as dependencies of",
+        "Makefile."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "configureからMakefileを生成する設定は確認した。入力更新時に旧オプションで再実行する規則は生成Makefileでの確認が必要。",
+      "follow_up_ja": "生成済みMakefileの依存関係と、設定変更後の再実行ログを確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-099",
+      "check_en": "Does configure record the last configuration options in config.status?",
+      "check_ja": "configureは直近の設定オプションをconfig.statusに記録するか。",
+      "chapter": 7,
+      "section": "7.1",
+      "pdf_page": 59,
+      "line_start": 29,
+      "line_end": 31,
+      "result": "",
+      "evidence": [
+        "hello/README:38-40",
+        "hello/configure.ac:68-70"
+      ],
+      "source_lines": [
+        "The configure script should write a file named config.status which describes which",
+        "configuration options were specified when the program was last configured. This file should",
+        "be a shell script which, if run, will recreate the same configuration."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "READMEはconfig.statusを案内している。実際に記録されたオプションは未確認。",
+      "follow_up_ja": "設定フラグを与えて生成したconfig.statusを確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-100",
+      "check_en": "Does configure accept --srcdir=dirname and report failure if it cannot locate sources during automatic detection?",
+      "check_ja": "configureは--srcdir=dirnameを受け付け、自動検出でソースが見つからない場合にエラーを報告するか。",
+      "chapter": 7,
+      "section": "7.1",
+      "pdf_page": 59,
+      "line_start": 32,
+      "line_end": 39,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:25-27",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "The configurescript should accept an option of the form ‘--srcdir=dirname’ to specify",
+        "the directory where sources are found (if it is not the current directory). This makes it",
+        "possible to build the program in a separate directory, so that the actual source directory is",
+        "not modified.",
+        "If the user does not specify ‘--srcdir’, then configure should check both. and.. to",
+        "see if it can find the sources. If it finds the sources in one of these places, it should use",
+        "them from there. Otherwise, it should report that it cannot find the sources, and should",
+        "exit with nonzero status."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "ソースの識別ファイルを指定している。--srcdirの受理と不正パスでのエラーは未実行。",
+      "follow_up_ja": "ソース外ディレクトリから、正しいパスと存在しないパスの両方を指定して確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-101",
+      "check_en": "Does configure accept --build=buildtype?",
+      "check_ja": "configureは--build=buildtypeを受け付けるか。",
+      "chapter": 7,
+      "section": "7.1",
+      "pdf_page": 60,
+      "line_start": 19,
+      "line_end": 21,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:29-37,43-48",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "The configure script should also take the option --build=buildtype, which",
+        "should be equivalent to a plain buildtype argument. For example, ‘configure",
+        "--build=i686-pc-linux-gnu’ is equivalent to ‘configure i686-pc-linux-gnu’. When"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "ビルド環境を設定する生成済みconfigureが得られず、--buildの受理を確認できない。",
+      "follow_up_ja": "生成configureの--helpと--buildでの設定ログを確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-102",
+      "check_en": "Do --enable options avoid replacing one useful feature or behavior with another?",
+      "check_ja": "--enableオプションで有用な機能や動作を別のものに置き換えていないか。",
+      "chapter": 7,
+      "section": "7.1",
+      "pdf_page": 60,
+      "line_start": 32,
+      "line_end": 35,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:29-37,64-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "No ‘--enable’ option should ever cause one feature to replace another. No",
+        "‘--enable’ option should ever substitute one useful behavior for another useful",
+        "behavior. The only proper use for ‘--enable’ is for questions of whether to",
+        "build part of the program or exclude it."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前のconfigure.acに独自の機能置換オプションは見当たらない。Gnulib由来も含む有効オプション一覧は得られない。",
+      "follow_up_ja": "生成configureの--helpと、各enableオプションの意味を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-103",
+      "check_en": "Does every Makefile set SHELL = /bin/sh?",
+      "check_ja": "すべてのMakefileにSHELL = /bin/shの指定があるか。",
+      "chapter": 7,
+      "section": "7.2.1",
+      "pdf_page": 61,
+      "line_start": 41,
+      "line_end": 42,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:1-3,86",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "Every Makefile should contain this line:",
+        "SHELL = /bin/sh"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "静的検査は生成済みMakefileを走査できなかった。テンプレートから最終的なSHELL値は確定しない。",
+      "follow_up_ja": "生成された全対象Makefileの有効なSHELL指定を確認する。",
+      "automated_check": {
+        "id": "GNU-103",
+        "check_en": "Does every Makefile set SHELL = /bin/sh?",
+        "check_ja": "すべてのMakefileにSHELL = /bin/shの指定があるか。",
+        "chapter": 7,
+        "section": "7.2.1",
+        "pdf_page": 61,
+        "line_start": 41,
+        "line_end": 42,
+        "scope": "Makefile",
+        "level": "FAIL",
+        "test_ja": "SHELL = /bin/sh の明示的な指定がない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-104",
+      "check_en": "Do recipes run local programs without assuming that PATH contains the current directory?",
+      "check_ja": "レシピはPATHにカレントディレクトリがあると仮定せずにローカルプログラムを起動するか。",
+      "chapter": 7,
+      "section": "7.2.1",
+      "pdf_page": 62,
+      "line_start": 11,
+      "line_end": 14,
+      "result": "Yes",
+      "evidence": [
+        "hello/Makefile.am:59-65,86-92,128-135"
+      ],
+      "source_lines": [
+        "Don’t assume that. is in the path for command execution. When you need to run",
+        "programs that are a part of your package during the make, please make sure that it uses ./",
+        "if the program is built as part of the make or $(srcdir)/ if the file is an unchanging part",
+        "of the source code. Without one of these prefixes, the current search path is used."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自前のレシピはビルドしたhelloをtop_builddirで指定し、テストにはPATHの先頭を明示する。ChangeLog生成もtop_srcdir経由で起動する。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-105",
+      "check_en": "Do Makefile commands and shell scripts run under both traditional Bourne sh and POSIX sh?",
+      "check_ja": "Makefileのコマンドとシェルスクリプトは従来のBourne shとPOSIX shの両方で動作するか。",
+      "chapter": 7,
+      "section": "7.2.2",
+      "pdf_page": 63,
+      "line_start": 3,
+      "line_end": 5,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:86-117",
+        "hello/build-aux/git-version-gen:1",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Write the Makefile commands (and any shell scripts, such as configure) to run under sh",
+        "(both the traditional Bourne shell and the posix shell), not csh. Don’t use any special",
+        "features of ksh or bash, or posix features not widely supported in traditional Bourne sh."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前のシェル宣言とレシピは確認したが、生成スクリプトを含めた従来Bourne shとPOSIX shでの移植性を検証できなかった。",
+      "follow_up_ja": "対応するシェルでconfigure・make・checkを実行し、例外と使用構文を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-106",
+      "check_en": "Is there a fallback for systems lacking symbolic links when the build uses them?",
+      "check_ja": "ビルドでシンボリックリンクを使う場合、非対応システム向けの代替手段があるか。",
+      "chapter": 7,
+      "section": "7.2.2",
+      "pdf_page": 63,
+      "line_start": 30,
+      "line_end": 35,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:59-68,120-138",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "If you use symbolic links, you should implement a fallback for systems that don’t have",
+        "symbolic links.",
+        "Additional utilities that can be used via Make variables are:",
+        "chgrp chmod chown mknod",
+        "It is ok to use other utilities in Makefile portions (or scripts) intended only for particular",
+        "systems where you know those utilities exist."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前のレシピに必須のシンボリックリンク作成は見当たらない。生成された設定・規則での使用と代替経路は未確認。",
+      "follow_up_ja": "生成構成でのリンク作成の有無と、非対応環境での代替経路を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-107",
+      "check_en": "Can users override most utility commands through make variables?",
+      "check_ja": "大半のユーティリティコマンドをmake変数で利用者が変更できるか。",
+      "chapter": 7,
+      "section": "7.2.3",
+      "pdf_page": 63,
+      "line_start": 37,
+      "line_end": 42,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:59-63,86,98-117",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Makefiles should provide variables for overriding certain commands, options, and so on.",
+        "In particular, you should run most utility programs via variables. Thus, if you use Bison,",
+        "have a variable named BISON whose default value is set with ‘BISON = bison’, and refer to",
+        "it with $(BISON) whenever you need to use Bison.",
+        "File management utilities such as ln, rm, mv, and so on, need not be referred to through",
+        "variables in this way, since users don’t need to replace them with other programs."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "HELP2MANやSHELLの変数利用は確認したが、主要ユーティリティ全体の上書き可否は生成Makefileが必要。",
+      "follow_up_ja": "生成Makefileのコマンド変数と利用箇所を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-108",
+      "check_en": "Is CFLAGS placed after other option variables on every C compiler invocation, including linking?",
+      "check_ja": "リンク時も含めCコンパイラを呼び出すたびに、他のオプション変数の後にCFLAGSを置いているか。",
+      "chapter": 7,
+      "section": "7.2.3",
+      "pdf_page": 64,
+      "line_start": 22,
+      "line_end": 25,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:23-26,39-49",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "Put CFLAGS last in the compilation command, after other variables containing compiler",
+        "options, so the user can use CFLAGS to override the others.",
+        "CFLAGS should be used in every invocation of the C compiler, both those which do",
+        "compilation and those which do linking."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "コンパイル・リンクのレシピは生成規則に依存し、CFLAGSの位置を確認できなかった。",
+      "follow_up_ja": "ビルドの詳細出力でコンパイルとリンクの両方の引数順を確認する。",
+      "automated_check": {
+        "id": "GNU-108",
+        "check_en": "Is CFLAGS placed after other option variables on every C compiler invocation, including linking?",
+        "check_ja": "リンク時も含めCコンパイラを呼び出すたびに、他のオプション変数の後にCFLAGSを置いているか。",
+        "chapter": 7,
+        "section": "7.2.3",
+        "pdf_page": 64,
+        "line_start": 22,
+        "line_end": 25,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "明示的なCCレシピでCFLAGS欠落または後続のオプション"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-109",
+      "check_en": "Are INSTALL, INSTALL_PROGRAM and INSTALL_DATA defined and used for installation?",
+      "check_ja": "INSTALL、INSTALL_PROGRAM、INSTALL_DATAを定義し、インストールに使っているか。",
+      "chapter": 7,
+      "section": "7.2.3",
+      "pdf_page": 64,
+      "line_start": 26,
+      "line_end": 31,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:39-40,54-57",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Every Makefile should define the variable INSTALL, which is the basic command for",
+        "installing a file into the system.",
+        "Every Makefile should also define the variables INSTALL_PROGRAM and INSTALL_DATA.",
+        "(The default for INSTALL_PROGRAM should be $(INSTALL); the default for INSTALL_DATA",
+        "should be ${INSTALL} -m 644.) Then it should use those variables as the commands for",
+        "actual installation, for executables and non-executables respectively. Minimal use of these"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "bin_PROGRAMSでインストール対象は確認できる。INSTALL系変数の定義と利用は生成規則が必要。",
+      "follow_up_ja": "生成Makefileとステージングインストールの詳細ログを確認する。",
+      "automated_check": {
+        "id": "GNU-109",
+        "check_en": "Are INSTALL, INSTALL_PROGRAM and INSTALL_DATA defined and used for installation?",
+        "check_ja": "INSTALL、INSTALL_PROGRAM、INSTALL_DATAを定義し、インストールに使っているか。",
+        "chapter": 7,
+        "section": "7.2.3",
+        "pdf_page": 64,
+        "line_start": 26,
+        "line_end": 31,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "INSTALL、INSTALL_PROGRAM、INSTALL_DATAの定義不足"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-110",
+      "check_en": "Is user-supplied DESTDIR supported only for install* and uninstall* targets?",
+      "check_ja": "利用者指定のDESTDIRにinstall*とuninstall*ターゲットだけで対応しているか。",
+      "chapter": 7,
+      "section": "7.2.4",
+      "pdf_page": 65,
+      "line_start": 2,
+      "line_end": 10,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "The DESTDIR variable is specified by the user on the make command line as an absolute",
+        "file name. For example:",
+        "make DESTDIR=/tmp/stage install",
+        "DESTDIR should be supported only in the install* and uninstall* targets, as those are",
+        "the only targets where it is useful.",
+        "If your installation step would normally install /usr/local/bin/foo and /usr/",
+        "local/lib/libfoo.a, then an installation invoked as in the example above would install",
+        "/tmp/stage/usr/local/bin/foo and /tmp/stage/usr/local/lib/libfoo.a instead.",
+        "Prepending the variable DESTDIR to each target in this way provides for staged installs,"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前テンプレートでDESTDIRを使うレシピは認めなかったが、生成規則で適用されるターゲットを確定できない。",
+      "follow_up_ja": "DESTDIRを明示し、installとuninstallの対象パスを確認する。",
+      "automated_check": {
+        "id": "GNU-110",
+        "check_en": "Is user-supplied DESTDIR supported only for install* and uninstall* targets?",
+        "check_ja": "利用者指定のDESTDIRにinstall*とuninstall*ターゲットだけで対応しているか。",
+        "chapter": 7,
+        "section": "7.2.4",
+        "pdf_page": 65,
+        "line_start": 2,
+        "line_end": 10,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "install系・uninstall系以外のレシピでDESTDIRを参照"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-111",
+      "check_en": "Is DESTDIR left unset by the Makefile and excluded from installed file contents?",
+      "check_ja": "MakefileでDESTDIRの値を設定せず、インストールされるファイルの内容にも埋め込んでいないか。",
+      "chapter": 7,
+      "section": "7.2.4",
+      "pdf_page": 65,
+      "line_start": 14,
+      "line_end": 17,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "You should not set the value of DESTDIR in your Makefile at all; then the files are",
+        "installed into their expected locations by default. Also, specifying DESTDIR should not",
+        "change the operation of the software in any way, so its value should not be included in any",
+        "file contents."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前ファイルにDESTDIRの初期値や埋め込みを認めない。生成Makefileとインストール後の成果物は未確認。",
+      "follow_up_ja": "生成規則の代入とステージング後のファイル内容を検査する。",
+      "automated_check": {
+        "id": "GNU-111",
+        "check_en": "Is DESTDIR left unset by the Makefile and excluded from installed file contents?",
+        "check_ja": "MakefileでDESTDIRの値を設定せず、インストールされるファイルの内容にも埋め込んでいないか。",
+        "chapter": 7,
+        "section": "7.2.4",
+        "pdf_page": 65,
+        "line_start": 14,
+        "line_end": 17,
+        "scope": "Makefile",
+        "level": "FAIL",
+        "test_ja": "DESTDIRへの直接代入"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-112",
+      "check_en": "Are installation directories specified through variables?",
+      "check_ja": "インストール先ディレクトリを変数で指定しているか。",
+      "chapter": 7,
+      "section": "7.2.5",
+      "pdf_page": 65,
+      "line_start": 26,
+      "line_end": 29,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:39-40,54-57",
+        "hello/doc/local.mk:19-22"
+      ],
+      "source_lines": [
+        "Installation directories should always be named by variables, so it is easy to install in a",
+        "nonstandard place. The standard names for these variables and the values they should",
+        "have in GNU packages are described below. They are based on a standard file system",
+        "layout; variants of it are used in GNU/Linux and other modern operating systems."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "実行ファイル・manのインストール対象は宣言される。実際のディレクトリ変数連動は生成規則での確認が必要。",
+      "follow_up_ja": "bindir、mandir等を変更してインストール先を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-113",
+      "check_en": "Does prefix default to /usr/local?",
+      "check_ja": "prefixの既定値は/usr/localか。",
+      "chapter": 7,
+      "section": "7.2.5",
+      "pdf_page": 65,
+      "line_start": 41,
+      "line_end": 45,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:13-37,68-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "The default value of prefix should be /usr/local. When building the com-",
+        "plete GNU system, the prefix will be empty and /usr will be a symbolic link",
+        "to /. (If you are using Autoconf, write it as ‘@prefix@’.)",
+        "Running ‘make install’ with a different value of prefix from the one used to",
+        "build the program should not recompile the program."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "prefixの既定値の上書きは自前のconfigure.acに見当たらない。最終的な既定値を確認する生成物がない。",
+      "follow_up_ja": "prefixを指定せず構成し、生成Makefileの値を確認する。",
+      "automated_check": {
+        "id": "GNU-113",
+        "check_en": "Does prefix default to /usr/local?",
+        "check_ja": "prefixの既定値は/usr/localか。",
+        "chapter": 7,
+        "section": "7.2.5",
+        "pdf_page": 65,
+        "line_start": 41,
+        "line_end": 45,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "prefixに/usr/local以外のリテラルを指定"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-114",
+      "check_en": "Does exec_prefix default to $(prefix)?",
+      "check_ja": "exec_prefixの既定値は$(prefix)か。",
+      "chapter": 7,
+      "section": "7.2.5",
+      "pdf_page": 66,
+      "line_start": 2,
+      "line_end": 6,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:68-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "exec_prefix",
+        "A prefix used in constructing the default values of some of the variables listed",
+        "below. The default value of exec_prefix should be $(prefix). (If you are",
+        "using Autoconf, write it as ‘@exec_prefix@’.)",
+        "Generally, $(exec_prefix) is used for directories that contain machine-specific"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "exec_prefixの設定結果を確認する生成Makefileがない。",
+      "follow_up_ja": "prefixだけ変更し、exec_prefixがその値に追随することを確認する。",
+      "automated_check": {
+        "id": "GNU-114",
+        "check_en": "Does exec_prefix default to $(prefix)?",
+        "check_ja": "exec_prefixの既定値は$(prefix)か。",
+        "chapter": 7,
+        "section": "7.2.5",
+        "pdf_page": 66,
+        "line_start": 2,
+        "line_end": 6,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "exec_prefixにprefix参照以外のリテラルを指定"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-115",
+      "check_en": "Is the second header installation skipped when oldincludedir is empty?",
+      "check_ja": "oldincludedirが空の場合、ヘッダーの2か所目へのインストールを省くか。",
+      "chapter": 7,
+      "section": "7.2.5",
+      "pdf_page": 68,
+      "line_start": 20,
+      "line_end": 22,
+      "result": "N/A",
+      "evidence": [
+        "hello/Makefile.am:39-40,81-84"
+      ],
+      "source_lines": [
+        "The Makefile commands should check whether the value of oldincludedir is",
+        "empty. If it is, they should not try to use it; they should cancel the second",
+        "installation of the header files."
+      ],
+      "evaluation_ja": "対象外",
+      "reason_ja": "system.hは実行ファイルの内部ソースとして扱われ、公開ヘッダーのインストール定義がない。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-116",
+      "check_en": "Is all the default target, building the entire program without rebuilding documentation?",
+      "check_ja": "既定のallターゲットは文書を再生成せずプログラム全体をビルドするか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 70,
+      "line_start": 25,
+      "line_end": 29,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:54-68",
+        "hello/doc/local.mk:19-26"
+      ],
+      "source_lines": [
+        "All GNU programs should have the following targets in their Makefiles:",
+        "‘all’ Compile the entire program. This should be the default target. This target need",
+        "not rebuild any documentation files; Info files should normally be included in",
+        "the distribution, and PDF (and other documentation format) files should be",
+        "made only when explicitly asked for."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "Git構成ではman生成規則がある。展開配布物での既定allの依存関係と、文書の再生成有無は未確認。",
+      "follow_up_ja": "配布物からmakeし、既定ターゲットの依存関係と再生成を確認する。",
+      "automated_check": {
+        "id": "GNU-116",
+        "check_en": "Is all the default target, building the entire program without rebuilding documentation?",
+        "check_ja": "既定のallターゲットは文書を再生成せずプログラム全体をビルドするか。",
+        "chapter": 7,
+        "section": "7.2.6",
+        "pdf_page": 70,
+        "line_start": 25,
+        "line_end": 29,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "既定ターゲットがall以外の可能性"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-117",
+      "check_en": "Do default rules compile and link with -g?",
+      "check_ja": "既定の規則ではコンパイルとリンクの両方で-gを使うか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 70,
+      "line_start": 30,
+      "line_end": 32,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:29-31",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "By default, the Make rules should compile and link with ‘-g’, so that executable",
+        "programs have debugging symbols. Otherwise, you are essentially helpless in",
+        "the face of a crash, and it is often far from easy to reproduce with a fresh build."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "AC_PROG_CCの使用は確認したが、実際の既定フラグとリンク時の-gは確認できない。",
+      "follow_up_ja": "フラグ未設定のビルドでコンパイル・リンクの詳細ログを確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-118",
+      "check_en": "Does install preserve executables without stripping them?",
+      "check_ja": "installでは実行ファイルにstripをかけずにインストールするか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 70,
+      "line_start": 33,
+      "line_end": 37,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:39-40,54-68",
+        "audit-evidence/static.json"
+      ],
+      "source_lines": [
+        "‘install’ Compile the program and copy the executables, libraries, and so on to the file",
+        "names where they should reside for actual use. If there is a simple test to verify",
+        "that a program is properly installed, this target should run that test.",
+        "Do not strip executables when installing them. This helps eventual debugging",
+        "that may be needed later, and nowadays disk space is cheap and dynamic loaders"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前テンプレートに通常インストール時のstrip呼び出しはない。生成されたinstallレシピは未確認。",
+      "follow_up_ja": "通常installの実行ログと配置したバイナリのシンボルを確認する。",
+      "automated_check": {
+        "id": "GNU-118",
+        "check_en": "Does install preserve executables without stripping them?",
+        "check_ja": "installでは実行ファイルにstripをかけずにインストールするか。",
+        "chapter": 7,
+        "section": "7.2.6",
+        "pdf_page": 70,
+        "line_start": 33,
+        "line_end": 37,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "installレシピでstripまたはinstall -sを使用"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-119",
+      "check_en": "Does uninstall remove installed copies without modifying build directories?",
+      "check_ja": "uninstallはビルドディレクトリを変更せずにインストール済みのコピーを削除するか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 72,
+      "line_start": 2,
+      "line_end": 6,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:68-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "‘uninstall’",
+        "Delete all the installed files—the copies that the ‘install’ and ‘install-*’",
+        "targets create.",
+        "This rule should not modify the directories where compilation is done, only the",
+        "directories where files are installed."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "生成されたuninstallの動作を確認していない。",
+      "follow_up_ja": "ステージング領域へインストール後にuninstallし、配置先とビルドツリーの差分を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-120",
+      "check_en": "Does install-strip strip only the copies being installed?",
+      "check_ja": "install-stripはインストールするコピーだけにstripをかけるか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 72,
+      "line_start": 9,
+      "line_end": 20,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:68-70",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "‘install-strip’",
+        "Like install, but strip the executable files while installing them. In simple",
+        "cases, this target can use the install target in a simple way:",
+        "install-strip:",
+        "‘clean’ $(MAKE) INSTALL_PROGRAM=’$(INSTALL_PROGRAM) -s’ \\",
+        "install",
+        "But if the package installs scripts as well as real executables, the install-strip",
+        "target can’t just refer to the install target; it has to strip the executables but",
+        "not the scripts.",
+        "install-stripshould not strip the executables in the build directory which are",
+        "being copied for installation. It should only strip the copies that are installed.",
+        "Normally we do not recommend stripping an executable unless you are sure the"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "生成されたinstall-stripの動作を確認していない。",
+      "follow_up_ja": "ステージング先とビルド元のバイナリを比較する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-121",
+      "check_en": "Does distclean remove files produced by configuration and building, leaving the distribution files?",
+      "check_ja": "distcleanで設定とビルドによる生成物を削除し、配布時のファイルを残すか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 72,
+      "line_start": 31,
+      "line_end": 37,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:51-52,67,81-84",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "‘distclean’",
+        "Delete all files in the current directory (or created by this makefile) that are",
+        "created by configuring or building the program. If you have unpacked the source",
+        "and built the program without creating any other files, ‘make distclean’ should",
+        "leave only the files that were in the distribution. However, there is no need to",
+        "delete parent directories that were created with ‘mkdir -p’, since they could",
+        "have existed anyway."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "個別のCLEANFILESなどはあるが、配布物でのdistcleanの削除範囲を確認できない。",
+      "follow_up_ja": "展開直後とdistclean後のファイル一覧・内容を比較する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-122",
+      "check_en": "Are html, pdf and ps documentation targets invoked separately from all?",
+      "check_ja": "文書生成用のhtml、pdf、psターゲットはallから独立して呼び出す構成か。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 73,
+      "line_start": 32,
+      "line_end": 37,
+      "result": "",
+      "evidence": [
+        "hello/doc/local.mk:19-26",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "‘html’",
+        "‘pdf’",
+        "‘ps’ Generate documentation files in the given format. These targets should always",
+        "exist, but any or all can be a no-op if the given output format cannot be",
+        "generated. These targets should not be dependencies of the all target; the",
+        "user must manually invoke them."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "Texinfoを登録しており、html・pdf・psのターゲットとallとの関係は生成Makefileに依存する。",
+      "follow_up_ja": "各文書ターゲットを個別に起動し、allの依存関係を確認する。",
+      "automated_check": {
+        "id": "GNU-122",
+        "check_en": "Are html, pdf and ps documentation targets invoked separately from all?",
+        "check_ja": "文書生成用のhtml、pdf、psターゲットはallから独立して呼び出す構成か。",
+        "chapter": 7,
+        "section": "7.2.6",
+        "pdf_page": 73,
+        "line_start": 32,
+        "line_end": 37,
+        "scope": "Makefile",
+        "level": "REVIEW",
+        "test_ja": "allがhtml、pdf、psに直接依存"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-123",
+      "check_en": "Does dist explicitly depend on all distributed non-source files?",
+      "check_ja": "distは配布するすべての非ソースファイルに明示的に依存しているか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 74,
+      "line_start": 22,
+      "line_end": 24,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:28-34,54-65,120-138"
+      ],
+      "source_lines": [
+        "The dist target should explicitly depend on all non-source files that are in",
+        "the distribution, to make sure they are up to date in the distribution. See",
+        "Section 7.3 [Making Releases], page 72."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "EXTRA_DISTに追加ファイルを列挙し、dist-hookに生成処理がある。全配布生成物の依存や鮮度は未確認。",
+      "follow_up_ja": "生成されたdist規則とアーカイブ内容を比較し、入力を更新して再生成を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-124",
+      "check_en": "Can self-tests run after building without installing the program?",
+      "check_ja": "ビルド後、インストール前に自己テストを実行できるか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 74,
+      "line_start": 25,
+      "line_end": 27,
+      "result": "Yes",
+      "evidence": [
+        "hello/Makefile.am:70-92",
+        "hello/tests/hello-1"
+      ],
+      "source_lines": [
+        "Perform self-tests (if any). The user must build the program before running",
+        "the tests, but need not install the program; you should write the self-tests so",
+        "that they work when the program is built but not installed."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "自動テストをTESTSに登録し、テスト用PATHにビルドディレクトリを明示している。構成上、インストール前の実行を想定することを確認した。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-125",
+      "check_en": "Does installcheck avoid assuming that $(bindir) is on PATH?",
+      "check_ja": "installcheckはPATHに$(bindir)があると仮定せずに動作するか。",
+      "chapter": 7,
+      "section": "7.2.6",
+      "pdf_page": 74,
+      "line_start": 30,
+      "line_end": 34,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:70-92,120-121",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "installcheck",
+        "Perform installation tests (if any). The user must build and install the program",
+        "before running the tests. You should not assume that $(bindir) is in the",
+        "search path.",
+        "installdirs"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前のinstallcheck固有のテストは確認できない。生成後にテストが存在するかを含め未確認。",
+      "follow_up_ja": "生成installcheckの規則を確認し、テストがあればbindirをPATHに含めずに実行する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-126",
+      "check_en": "Are install commands classified as normal, pre-installation or post-installation commands?",
+      "check_ja": "installの各コマンドを通常、インストール前、インストール後のいずれかに分類しているか。",
+      "chapter": 7,
+      "section": "7.2.7",
+      "pdf_page": 75,
+      "line_start": 13,
+      "line_end": 16,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:39-40,54-57,120-121",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "When writing the install target, you must classify all the commands into three categories:",
+        "normal ones, pre-installation commands and post-installation commands.",
+        "Normal commands move files into their proper places, and set their modes. They may",
+        "not alter any files except the ones that come entirely from the package they belong to."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前のinstallフックは確認できない。生成されたインストール規則のコマンド分類は未確認。",
+      "follow_up_ja": "生成installの通常・前処理・後処理フックと配置内容を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-127",
+      "check_en": "Does each release have at least major and minor version numbers?",
+      "check_ja": "各リリースに少なくともメジャー番号とマイナー番号があるか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 76,
+      "line_start": 34,
+      "line_end": 36,
+      "result": "Yes",
+      "evidence": [
+        "hello/NEWS:14-58",
+        "audit-evidence/environment.txt"
+      ],
+      "source_lines": [
+        "You should identify each release with a pair of version numbers, a major version and a",
+        "minor. We have no objection to using more than two numbers, but it is very unlikely that",
+        "you really need them."
+      ],
+      "evaluation_ja": "適合",
+      "reason_ja": "NEWSのリリース記録とローカルのタグに、メジャー・マイナーの組を持つ番号が使われている。",
+      "follow_up_ja": "",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-128",
+      "check_en": "Does the package-version.tar.gz archive unpack into a matching package-version directory?",
+      "check_ja": "パッケージ名-版.tar.gzが同じパッケージ名-版のディレクトリに展開されるか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 76,
+      "line_start": 37,
+      "line_end": 38,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:19-20",
+        "audit-evidence/environment.txt",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Package the distribution of Foo version 69.96 up in a gzipped tar file with the name",
+        "foo-69.96.tar.gz. It should unpack into a subdirectory named foo-69.96."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "xz配布の追加は記録されているが、gzip配布の存否と展開先を実物で確認できていない。",
+      "follow_up_ja": "同一コミットのgzip配布アーカイブの名前と展開先を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-129",
+      "check_en": "Do builds and installations leave all distributed files unchanged?",
+      "check_ja": "ビルドとインストールを行っても配布物に含まれるファイルが変更されないか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 76,
+      "line_start": 39,
+      "line_end": 43,
+      "result": "",
+      "evidence": [
+        "hello/configure.ac:43-48",
+        "hello/Makefile.am:54-68"
+      ],
+      "source_lines": [
+        "Building and installing the program should never modify any of the files contained in the",
+        "distribution. This means that all the files that form part of the program in any way must",
+        "be classified into source files and non-source files. Source files are written by humans and",
+        "never changed automatically; non-source files are produced from source files by programs",
+        "under the control of the Makefile."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "Git構成と配布物構成を区別し、配布物ではman再生成を避ける。配布ファイル全体の不変性は未確認。",
+      "follow_up_ja": "ビルドとインストールの前後で配布ファイルを比較する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-130",
+      "check_en": "Does the distribution include a README with a package overview?",
+      "check_ja": "配布物にパッケージの概要を記したREADMEがあるか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 76,
+      "line_start": 44,
+      "line_end": 45,
+      "result": "",
+      "evidence": [
+        "hello/README:1-3",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "The distribution should contain a file named README with a general overview of the",
+        "package:"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "開発ツリーのREADME冒頭にプログラムの概要がある。対象コミットの配布物に含まれることは未確認。",
+      "follow_up_ja": "同一コミットの配布アーカイブのREADMEを確認する。",
+      "automated_check": {
+        "id": "GNU-130",
+        "check_en": "Does the distribution include a README with a package overview?",
+        "check_ja": "配布物にパッケージの概要を記したREADMEがあるか。",
+        "chapter": 7,
+        "section": "7.3",
+        "pdf_page": 76,
+        "line_start": 44,
+        "line_end": 45,
+        "scope": "dist",
+        "level": "REVIEW",
+        "test_ja": "トップにREADMEまたはREADME.*がない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-131",
+      "check_en": "Does README refer to an INSTALL file explaining installation?",
+      "check_ja": "READMEからインストール手順を説明するINSTALLを参照しているか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 77,
+      "line_start": 5,
+      "line_end": 6,
+      "result": "",
+      "evidence": [
+        "hello/README:11",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "• a reference to the file INSTALL, which should in turn contain an explanation of the",
+        "installation procedure;"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "READMEはINSTALLを案内する。開発ツリーになく、配布物にあるインストール手順は確認できなかった。",
+      "follow_up_ja": "配布物のINSTALLで、案内先の存在と手順の内容を確認する。",
+      "automated_check": {
+        "id": "GNU-131",
+        "check_en": "Does README refer to an INSTALL file explaining installation?",
+        "check_ja": "READMEからインストール手順を説明するINSTALLを参照しているか。",
+        "chapter": 7,
+        "section": "7.3",
+        "pdf_page": 77,
+        "line_start": 5,
+        "line_end": 6,
+        "scope": "dist",
+        "level": "REVIEW",
+        "test_ja": "INSTALLの欠落またはREADMEからの参照なし"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-132",
+      "check_en": "Does README point to the copying terms, with GPL in COPYING and LGPL in COPYING.LESSER when used?",
+      "check_ja": "READMEに複製条件の参照先があり、採用時はGPLをCOPYING、LGPLをCOPYING.LESSERに収録しているか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 77,
+      "line_start": 9,
+      "line_end": 11,
+      "result": "",
+      "evidence": [
+        "hello/README:77",
+        "hello/COPYING:1-4",
+        "hello/src/hello.c:5-8"
+      ],
+      "source_lines": [
+        "• a reference to the file which contains the copying conditions. The GNU GPL, if used,",
+        "should be in a file called COPYING. If the GNU LGPL is used, it should be in a file",
+        "called COPYING.LESSER."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "開発ツリーでREADMEがCOPYINGを案内し、COPYINGにGPL第3版を収録している。配布物への同梱は未確認。",
+      "follow_up_ja": "配布アーカイブ内のREADME・COPYINGを照合する。",
+      "automated_check": {
+        "id": "GNU-132",
+        "check_en": "Does README point to the copying terms, with GPL in COPYING and LGPL in COPYING.LESSER when used?",
+        "check_ja": "READMEに複製条件の参照先があり、採用時はGPLをCOPYING、LGPLをCOPYING.LESSERに収録しているか。",
+        "chapter": 7,
+        "section": "7.3",
+        "pdf_page": 77,
+        "line_start": 9,
+        "line_end": 11,
+        "scope": "dist",
+        "level": "REVIEW",
+        "test_ja": "READMEに複製条件への参照が見つからない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-133",
+      "check_en": "Are all source files included in the distribution?",
+      "check_ja": "配布物にすべてのソースファイルが含まれているか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 77,
+      "line_start": 12,
+      "line_end": 14,
+      "result": "",
+      "evidence": [
+        "hello/Makefile.am:28-49,79,120-121",
+        "hello/bootstrap.conf:20-44"
+      ],
+      "source_lines": [
+        "Naturally, all the source files must be in the distribution. It is okay to include non-",
+        "source files in the distribution along with the source files they are generated from, provided",
+        "they are up-to-date with the source they are made from, and machine-independent, so"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "主なソースとEXTRA_DIST指定は特定できる。Gnulib由来を含め配布物が全ソースを収録するかは未確認。",
+      "follow_up_ja": "生成アーカイブとビルド入力一覧を比較する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-134",
+      "check_en": "Can everyone read distributed files and read and traverse distributed directories?",
+      "check_ja": "すべての利用者が配布ファイルを読み取れ、配布ディレクトリの一覧取得と通過ができるか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 77,
+      "line_start": 23,
+      "line_end": 24,
+      "result": "",
+      "evidence": [
+        "audit-evidence/bootstrap.txt",
+        "tools/USAGE.md"
+      ],
+      "source_lines": [
+        "Make sure that all the files in the distribution are world-readable, and that directories",
+        "are world-readable and world-searchable (octal mode 755). We used to recommend that"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "配布物がなく、配布ファイルの読取権限とディレクトリの列挙・通過権限を確認できなかった。",
+      "follow_up_ja": "アーカイブのモードを検査し、権限保持で展開した配布物に静的検査を実行する。",
+      "automated_check": {
+        "id": "GNU-134",
+        "check_en": "Can everyone read distributed files and read and traverse distributed directories?",
+        "check_ja": "すべての利用者が配布ファイルを読み取れ、配布ディレクトリの一覧取得と通過ができるか。",
+        "chapter": 7,
+        "section": "7.3",
+        "pdf_page": 77,
+        "line_start": 23,
+        "line_end": 24,
+        "scope": "dist",
+        "level": "FAIL",
+        "test_ja": "その他ユーザーの読み取り権限またはディレクトリの検索権限がない"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-135",
+      "check_en": "Is the distribution free of symbolic links?",
+      "check_ja": "配布物にシンボリックリンクが含まれていないか。",
+      "chapter": 7,
+      "section": "7.3",
+      "pdf_page": 77,
+      "line_start": 29,
+      "line_end": 32,
+      "result": "",
+      "evidence": [
+        "audit-evidence/static.json",
+        "audit-evidence/bootstrap.txt"
+      ],
+      "source_lines": [
+        "Don’t include any symbolic links in the distribution itself. If the tar file contains symbolic",
+        "links, then people cannot even unpack it on systems that don’t support symbolic links. Also,",
+        "don’t use multiple names for one file in different directories, because certain file systems",
+        "cannot handle this and that prevents unpacking the distribution."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "静的検査では開発ツリーにシンボリックリンクがなかった。配布アーカイブの項目型は未確認。",
+      "follow_up_ja": "配布アーカイブの項目型と展開後のシンボリックリンクを確認する。",
+      "automated_check": {
+        "id": "GNU-135",
+        "check_en": "Is the distribution free of symbolic links?",
+        "check_ja": "配布物にシンボリックリンクが含まれていないか。",
+        "chapter": 7,
+        "section": "7.3",
+        "pdf_page": 77,
+        "line_start": 29,
+        "line_end": 32,
+        "scope": "dist",
+        "level": "FAIL",
+        "test_ja": "配布ツリー内のシンボリックリンク"
+      },
+      "static_findings": []
+    },
+    {
+      "id": "GNU-136",
+      "check_en": "Does the GNU program avoid promoting nonfree programs and comparable online services?",
+      "check_ja": "GNUプログラムは不自由なプログラムや同等のオンラインサービスの推奨や宣伝を避けているか。",
+      "chapter": 8,
+      "section": "8",
+      "pdf_page": 78,
+      "line_start": 4,
+      "line_end": 8,
+      "result": "",
+      "evidence": [
+        "hello/src/hello.c:45-68",
+        "hello/README:13-30",
+        "hello/doc/hello.texi:74-147"
+      ],
+      "source_lines": [
+        "A GNU program should not recommend, promote, or grant legitimacy to the use of any",
+        "nonfree program. This principle likewise applies to anything operating online that is morally",
+        "comparable to a proprietary program—such as a web site that requires users to run the site’s",
+        "nonfree software, or invites them to surrender control of their own computing to that site’s",
+        "server."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "自前のCLI・文書で不自由なプログラムの明示的な推奨は確認しなかった。案内先のオンラインサービスの実際の利用条件は未検証。",
+      "follow_up_ja": "リンク先で案内される操作と、必須のソフトウェア・外部処理を確認する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-137",
+      "check_en": "Does the GNU package avoid directing users to nonfree documentation for free software?",
+      "check_ja": "GNUパッケージは自由ソフトウェアについて不自由な文書への誘導を避けているか。",
+      "chapter": 8,
+      "section": "8",
+      "pdf_page": 79,
+      "line_start": 14,
+      "line_end": 19,
+      "result": "",
+      "evidence": [
+        "hello/doc/hello.texi:87-147,299-303",
+        "hello/README:13-30"
+      ],
+      "source_lines": [
+        "A GNU package should not refer the user to any nonfree documentation for free software.",
+        "Free documentation that can be included in free operating systems is essential for completing",
+        "the GNU system, or any free operating system, so encouraging it is a priority; to recommend",
+        "use of documentation that we are not allowed to include undermines the impetus for the",
+        "community to produce documentation that we can include. So GNU packages should never",
+        "recommend nonfree documentation."
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "GNUプロジェクトの資料が主な参照先。参照先すべての文書ライセンスを確認していない。",
+      "follow_up_ja": "参照先ごとに対象文書と適用ライセンスを照合する。",
+      "automated_check": null,
+      "static_findings": []
+    },
+    {
+      "id": "GNU-138",
+      "check_en": "Are web referrals avoided when the intended task requires running nonfree JavaScript?",
+      "check_ja": "目的の操作に不自由なJavaScriptの実行が必要なウェブページへの誘導を避けているか。",
+      "chapter": 8,
+      "section": "8",
+      "pdf_page": 79,
+      "line_start": 40,
+      "line_end": 42,
+      "result": "",
+      "evidence": [
+        "hello/README:19-30",
+        "hello/configure.ac:39-41",
+        "hello/man/hello.x:3-8"
+      ],
+      "source_lines": [
+        "If the purpose for which you would refer to the page cannot be carried out without",
+        "running nonfree JavaScript code, then you should not refer to it. Thus, if the purpose of",
+        "referring to the page is for people to view a video, or subscribe to a mailing list, and the"
+      ],
+      "evaluation_ja": "判断保留",
+      "reason_ja": "バグ報告や購読などを外部ページに案内している。案内目的を不自由なJavaScriptなしで達成できるか未確認。",
+      "follow_up_ja": "JavaScriptを無効にし、主要な案内先で目的の操作を実地確認する。",
+      "automated_check": null,
+      "static_findings": []
+    }
+  ]
+}

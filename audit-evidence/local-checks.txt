@@ -1,0 +1,17 @@
+hello/ChangeLog.O:544 non-UTF-8 bytes: b'\t(Idea by Fran\xe7ois Pinard <pinard@iro.umontreal.ca>, thanks!).'
+hello/THANKS:11 non-UTF-8 bytes: b'    Fran\xe7ois Pinard for assistance and good ideas.'
+hello/po/ChangeLog:141 UTF-8: * tr.po: Update (Nilgün Belma Bugüner).
+hello/po/ChangeLog:188 UTF-8: * hu.po: New file (Emese Kovács).
+hello/po/ChangeLog:196 UTF-8: * tr.po: Update (Nilgün Belma Bugüner).
+hello/po/ChangeLog:241 UTF-8: * pl.po: Ditto (Rafał Maszkowski).
+hello/po/ChangeLog:243 non-UTF-8 bytes: b'\t* tr.po: Ditto (Nilg\xfcn Belma Bug\xfcner).'
+hello/po/ChangeLog:270 UTF-8: * pl.po: Update (Rafał Maszkowski).
+hello/po/ChangeLog:279 non-UTF-8 bytes: b'\t* tr.po: Update (Nilg\xfcn Belma Bug\xfcner).'
+hello/po/ChangeLog:283 non-UTF-8 bytes: b'\t* tr.po: New file (Nilg\xfcn Belma Bug\xfcner).'
+UTF-8 strict decode: 44/47 tracked regular files OK
+a3cbf38b51b6441d48f14cbc5d7dbb6de4e0338f7cfeec67289cf5451b83bf06 tools/audit.json
+61bcf4c67c8a44b88530bd654b69498d5b909590c96de2735128f277e3114450 tools/automated_checks.json
+629cd936b38596d7aefaa1a9760564955d56431c5c25365eb26ef8bf67582b0e tools/audit_repo.py
+2902589c2a9054d43f22a479319f9b9ac7ddcae927b9c1ae8ffedcac0a360013 tools/input/GNU_Coding_Standards.pdf
+hello/src/hello.c: max 79 Unicode code points, line 86
+hello/src/system.h: max 77 Unicode code points, line 16

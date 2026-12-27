@@ -1,0 +1,14 @@
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-VqNbqrjK' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-zhrwzdLa' (errno=Operation not permitted)
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+./bootstrap: line 318: autoconf: command not found
+./bootstrap: Error: 'autoconf' not found
+./bootstrap: line 318: automake: command not found
+./bootstrap: Error: 'automake' not found
+
+./bootstrap: Please install the prerequisite programs
+bootstrap exit: 1
+
+Network prerequisite check (ftp.gnu.org)
+curl: (6) Could not resolve host: ftp.gnu.org

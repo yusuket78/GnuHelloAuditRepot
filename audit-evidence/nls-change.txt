@@ -1,0 +1,39 @@
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-1DoD6anF' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-2fE1vLe3' (errno=Operation not permitted)
+commit 23a3cf5ad2d6a8c484c16a313b7ba8a7d6fc3fb5
+Author: Collin Funk <collin.funk1@gmail.com>
+Date:   Fri Sep 4 20:27:49 2026 -0700
+
+    maint: simplify ENABLE_NLS
+    
+    * src/system.h (textdomain, bindtextdomain) [!ENABLE_NLS]: Define as
+    function-like macros expanding to nothing.
+    * src/hello.c: Remove "#if ENABLE_NLS".
+
+diff --git a/src/system.h b/src/system.h
+index 1b06993..61d21f0 100644
+--- a/src/system.h
++++ b/src/system.h
+@@ -34,10 +34,18 @@
+ #include <wchar.h>
+ #include <wctype.h>
+ 
+-/* Internationalization.  */
+-# include "gettext.h"
+-# define _(str) gettext (str)
+-# define N_(str) gettext_noop (str)
++/* Take care of NLS matters.  */
++
++#include "gettext.h"
++#if ! ENABLE_NLS
++# undef textdomain
++# define textdomain(Domainname) /* empty */
++# undef bindtextdomain
++# define bindtextdomain(Domainname, Dirname) /* empty */
++#endif
++
++#define _(msgid) gettext (msgid)
++#define N_(msgid) msgid
+ 
+ /* Check for errors on write.  */
+ # include "closeout.h"

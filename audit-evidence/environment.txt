@@ -1,0 +1,45 @@
+Sun Dec 27 09:20:02 UTC 2026
+Darwin arm64
+python3: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-vXlfKeCg' (errno=Operation not permitted)
+python3: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-26vLFs1x' (errno=Operation not permitted)
+Python 3.9.6
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-LewIfQUI' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-afVQHHzz' (errno=Operation not permitted)
+d598de6f9a89f78eafac959adc0376e20c87d6a7
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-Nf73fnAs' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-muffVK4B' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-JoJbQN8g' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-0lSiwJu0' (errno=Operation not permitted)
+-de054f5dc8906dbac0054e113d7d4fd0430a3398 gnulib
+/usr/bin/cc
+/usr/bin/make
+MISSING autoconf
+MISSING automake
+MISSING gettextize
+MISSING autopoint
+MISSING help2man
+MISSING makeinfo
+/opt/homebrew/bin/xz
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-mlH0przk' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-ftN18oeP' (errno=Operation not permitted)
+v2.10
+v2.11
+v2.12
+v2.12.1
+v2.12.2
+v2.12.3
+v2.7.1
+v2.8
+v2.9
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-zk9x83s8' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/zz/zyxvpxvq6csfxvn_n00001yr0000gp/T/xcrun_db-2P22Pmpd' (errno=Operation not permitted)
+d598de6 2026-09-26 Collin Funk / Collin Funk build: distribute xz compressed tarballs
+ba62eae 2026-09-14 Collin Funk / Collin Funk maint: commit-msg: handle reparenting by Linux subreapers
+a1b69d6 2026-09-13 Collin Funk / Collin Funk maint: commit-msg: sync with coreutils
+98ad600 2026-09-05 Collin Funk / Collin Funk maint: hello: remove a useless call to setlocale
+23a3cf5 2026-09-04 Collin Funk / Collin Funk maint: simplify ENABLE_NLS
+e511e31 2026-08-29 Collin Funk / Collin Funk doc: remove redundant "Report translation bugs to" in --help
+fa162d3 2026-08-29 Collin Funk / Collin Funk build: update gnulib submodule to latest
+78aadfb 2026-06-21 Collin Funk / Collin Funk hello: use unlocked stdio functions
+d6abf83 2026-06-20 Collin Funk / Collin Funk hello: avoid the use of wprintf
+ce80197 2026-06-20 Collin Funk / Collin Funk build: remove duplicate LOCALEDIR definition

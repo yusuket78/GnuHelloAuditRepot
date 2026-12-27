@@ -1,0 +1,82 @@
+{
+  "root": "/Users/yusuke/Desktop/GNU_Project_Audit/hello",
+  "distribution": false,
+  "summary": {
+    "files": 47,
+    "inspected": {
+      "Texinfo": 2,
+      "C": 2
+    },
+    "skipped_links": 0,
+    "FAIL": 0,
+    "REVIEW": 4,
+    "errors": 0
+  },
+  "findings": [
+    {
+      "path": "src/hello.c",
+      "line": 70,
+      "detail": "parse_options",
+      "id": "GNU-059",
+      "check_en": "Does each function comment describe its behavior and the meaning and use of argument values?",
+      "check_ja": "各関数のコメントで動作と引数の値の意味や用途を説明しているか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 13,
+      "line_end": 20,
+      "scope": "C",
+      "level": "REVIEW",
+      "test_ja": "一般的な関数定義の直前コメント欠落"
+    },
+    {
+      "path": "src/hello.c",
+      "line": 75,
+      "detail": "",
+      "id": "GNU-060",
+      "check_en": "Is each static variable documented by a comment?",
+      "check_ja": "各static変数に説明コメントがあるか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 34,
+      "line_end": 37,
+      "scope": "C",
+      "level": "REVIEW",
+      "test_ja": "単純なstatic変数宣言の説明コメント欠落"
+    },
+    {
+      "path": "src/hello.c",
+      "line": 114,
+      "detail": "main",
+      "id": "GNU-059",
+      "check_en": "Does each function comment describe its behavior and the meaning and use of argument values?",
+      "check_ja": "各関数のコメントで動作と引数の値の意味や用途を説明しているか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 13,
+      "line_end": 20,
+      "scope": "C",
+      "level": "REVIEW",
+      "test_ja": "一般的な関数定義の直前コメント欠落"
+    },
+    {
+      "path": "src/system.h",
+      "line": 45,
+      "detail": "",
+      "id": "GNU-061",
+      "check_en": "Except for short unnested conditions, does each #endif comment identify the condition and its polarity?",
+      "check_ja": "短く入れ子のない条件を除き、#endifのコメントで条件とその肯定・否定を示しているか。",
+      "chapter": 5,
+      "section": "5.2",
+      "pdf_page": 39,
+      "line_start": 38,
+      "line_end": 40,
+      "scope": "C",
+      "level": "REVIEW",
+      "test_ja": "入れ子の条件で#endifのコメント欠落"
+    }
+  ],
+  "errors": []
+}
